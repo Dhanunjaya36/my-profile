@@ -10,21 +10,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <script>
+  /* Runs before images load so fallbacks always work */
   document.documentElement.classList.add('js');
+
   window.imgOk = function (img) {
     img.style.opacity = '1';
     var wrap = img.closest('.media-wrap');
     if (wrap) wrap.classList.remove('img-error');
   };
+
   window.imgFail = function (img) {
     img.style.opacity = '0';
+
+    /* Try alternative profile filenames before giving up */
     if (img.hasAttribute('data-profile')) {
       var src = img.getAttribute('src');
       if (src === 'profile.jpg') { img.src = 'profile.jpeg'; return; }
       if (src === 'profile.jpeg') { img.src = 'profile.png'; return; }
     }
+
     var wrap = img.closest('.media-wrap');
     if (wrap) wrap.classList.add('img-error');
+
     if (img.hasAttribute('data-profile')) {
       window.dispatchEvent(new Event('profile-fail'));
     }
@@ -32,6 +39,9 @@
 </script>
 
 <style>
+  /* ============================================================
+     TOKENS & RESET
+  ============================================================ */
   *,
   *::before,
   *::after { box-sizing: border-box; }
@@ -56,7 +66,10 @@
     --shadow: 0 24px 60px rgba(0,0,0,.45);
   }
 
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
 
   body {
     margin: 0;
@@ -73,9 +86,14 @@
   }
 
   [hidden] { display: none !important; }
+
   a { color: var(--accent); }
+
   ::selection { background: rgba(34,211,238,.3); color: #fff; }
 
+  /* ============================================================
+     WHATSAPP SVG ICON
+  ============================================================ */
   .wa-icon {
     width: 1.05em;
     height: 1.05em;
@@ -83,10 +101,19 @@
     fill: currentColor;
     vertical-align: -0.16em;
   }
+
   .btn .wa-icon { width: 1.12em; height: 1.12em; }
 
-  .container { width: min(1200px, calc(100% - 2.5rem)); margin-inline: auto; }
+  /* ============================================================
+     UTILITIES
+  ============================================================ */
+  .container {
+    width: min(1200px, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
   section { padding: 5.5rem 0; }
+
   .section-head { margin-bottom: 2.6rem; }
 
   .section-label {
@@ -100,6 +127,7 @@
     color: var(--accent);
     margin-bottom: .55rem;
   }
+
   .section-label::before {
     content: '';
     width: 22px;
@@ -107,6 +135,7 @@
     border-radius: 2px;
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
   }
+
   .section-title {
     font-family: var(--font-display);
     font-size: clamp(1.8rem, 3.4vw, 2.7rem);
@@ -115,12 +144,14 @@
     line-height: 1.12;
     margin: 0;
   }
+
   .section-sub {
     color: var(--muted);
     max-width: 660px;
     margin-top: .7rem;
     font-size: .95rem;
   }
+
   .gradient-text {
     background: linear-gradient(120deg, var(--accent), #a78bfa 55%, var(--accent-3));
     -webkit-background-clip: text;
@@ -129,6 +160,9 @@
     color: transparent;
   }
 
+  /* ============================================================
+     SCROLL PROGRESS / BACKGROUND
+  ============================================================ */
   #scrollProgress {
     position: fixed;
     inset: 0 auto auto 0;
@@ -139,6 +173,7 @@
     box-shadow: 0 0 14px rgba(34,211,238,.55);
     transition: width .08s linear;
   }
+
   #particleCanvas {
     position: fixed;
     inset: 0;
@@ -148,8 +183,15 @@
     pointer-events: none;
     opacity: .55;
   }
-  .content { position: relative; z-index: 1; }
 
+  .content {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============================================================
+     NAVBAR
+  ============================================================ */
   .navbar {
     position: fixed;
     inset: 0 0 auto 0;
@@ -165,7 +207,11 @@
     border-bottom: 1px solid transparent;
     transition: border-color .3s, background .3s;
   }
-  .navbar.scrolled { border-bottom-color: var(--border); background: rgba(7,7,11,.9); }
+
+  .navbar.scrolled {
+    border-bottom-color: var(--border);
+    background: rgba(7,7,11,.9);
+  }
 
   .logo {
     display: inline-flex;
@@ -178,6 +224,7 @@
     letter-spacing: -.02em;
     color: var(--text);
   }
+
   .logo-mark {
     width: 34px;
     height: 34px;
@@ -198,6 +245,7 @@
     margin: 0;
     padding: 0;
   }
+
   .nav-links a:not(.btn) {
     position: relative;
     color: var(--muted);
@@ -206,7 +254,9 @@
     font-weight: 600;
     transition: color .25s;
   }
+
   .nav-links a:not(.btn):hover { color: var(--text); }
+
   .nav-links a:not(.btn)::after {
     content: '';
     position: absolute;
@@ -218,6 +268,7 @@
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
     transition: width .25s;
   }
+
   .nav-links a:not(.btn):hover::after { width: 100%; }
 
   .mobile-toggle {
@@ -232,6 +283,9 @@
     cursor: pointer;
   }
 
+  /* ============================================================
+     BUTTONS
+  ============================================================ */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -248,38 +302,54 @@
     transition: transform .22s, box-shadow .22s, border-color .22s, background .22s, color .22s;
     white-space: nowrap;
   }
+
   .btn:hover { transform: translateY(-2px); }
+
   .btn-primary {
     color: #fff;
     background: linear-gradient(135deg, #0891b2, #7c3aed);
     box-shadow: 0 12px 28px rgba(8,145,178,.28);
   }
+
   .btn-primary:hover { box-shadow: 0 16px 36px rgba(124,58,237,.36); }
+
   .btn-whatsapp {
     color: #03200f;
     background: linear-gradient(135deg, #34d399, #25d366);
     box-shadow: 0 12px 28px rgba(37,211,102,.28);
   }
+
   .btn-whatsapp:hover { box-shadow: 0 16px 36px rgba(37,211,102,.4); }
+
   .btn-outline {
     color: var(--text);
     border-color: var(--border-strong);
     background: rgba(255,255,255,.03);
   }
+
   .btn-outline:hover {
     border-color: rgba(34,211,238,.55);
     color: var(--accent);
     background: rgba(34,211,238,.06);
   }
+
   .btn-glow {
     color: #cffafe;
     border-color: rgba(34,211,238,.4);
     background: rgba(34,211,238,.08);
     box-shadow: inset 0 0 24px rgba(34,211,238,.08);
   }
-  .btn-glow:hover { border-color: var(--accent); background: rgba(34,211,238,.14); }
+
+  .btn-glow:hover {
+    border-color: var(--accent);
+    background: rgba(34,211,238,.14);
+  }
+
   .btn-sm { padding: .55rem 1rem; font-size: .8rem; border-radius: 11px; }
 
+  /* ============================================================
+     HERO
+  ============================================================ */
   .hero {
     min-height: 100vh;
     padding: 7.4rem 0 3rem;
@@ -288,6 +358,7 @@
     align-items: center;
     gap: clamp(2rem, 5vw, 4.2rem);
   }
+
   .hero-badge {
     display: inline-flex;
     align-items: center;
@@ -302,6 +373,7 @@
     font-weight: 700;
     letter-spacing: .02em;
   }
+
   .pulse-dot {
     width: 8px;
     height: 8px;
@@ -310,11 +382,13 @@
     box-shadow: 0 0 0 0 rgba(52,211,153,.65);
     animation: pulse 2s infinite;
   }
+
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(52,211,153,.65); }
     70% { box-shadow: 0 0 0 10px rgba(52,211,153,0); }
     100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
   }
+
   .hero h1 {
     font-family: var(--font-display);
     font-size: clamp(2.5rem, 5.3vw, 4.35rem);
@@ -323,25 +397,30 @@
     font-weight: 800;
     margin: 0 0 1rem;
   }
+
   .hero-role {
     font-size: clamp(1.02rem, 1.6vw, 1.24rem);
     font-weight: 600;
     color: #d7dcf0;
     margin: 0 0 .9rem;
   }
+
   .hero-role span { color: var(--accent); }
+
   .hero-summary {
     color: var(--muted);
     font-size: .95rem;
     max-width: 590px;
     margin: 0 0 1.7rem;
   }
+
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: .75rem;
     margin-bottom: 1.6rem;
   }
+
   .hero-mini {
     display: flex;
     flex-wrap: wrap;
@@ -349,10 +428,18 @@
     color: var(--muted);
     font-size: .8rem;
   }
-  .hero-mini span { display: inline-flex; align-items: center; gap: .38rem; }
+
+  .hero-mini span {
+    display: inline-flex;
+    align-items: center;
+    gap: .38rem;
+  }
+
   .hero-mini strong { color: var(--text); }
 
+  /* Hero visual / carousel */
   .hero-visual { position: relative; }
+
   .carousel {
     position: relative;
     height: min(560px, 72vh);
@@ -363,6 +450,7 @@
     background: #0a0a12;
     box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,.02) inset;
   }
+
   .slide {
     position: absolute;
     inset: 0;
@@ -370,12 +458,22 @@
     pointer-events: none;
     transition: opacity .9s ease;
   }
-  .slide.active { opacity: 1; pointer-events: auto; }
-  .slide .media-wrap { width: 100%; height: 100%; }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .slide .media-wrap {
+    width: 100%;
+    height: 100%;
+  }
+
   .slide .media-wrap > img {
     transform: scale(1.06);
     transition: opacity .45s, transform 4.5s ease;
   }
+
   .slide.active .media-wrap > img { transform: scale(1); }
 
   .slide-overlay {
@@ -385,6 +483,7 @@
     padding: 2.2rem 1.6rem 1.45rem;
     background: linear-gradient(to top, rgba(5,5,10,.96) 8%, rgba(5,5,10,.72) 48%, transparent 100%);
   }
+
   .slide-kicker {
     display: inline-block;
     font-size: .7rem;
@@ -394,6 +493,7 @@
     color: var(--accent);
     margin-bottom: .35rem;
   }
+
   .slide-overlay h2 {
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 2vw, 1.65rem);
@@ -402,7 +502,13 @@
     margin: 0 0 .3rem;
     color: #fff;
   }
-  .slide-overlay p { margin: 0; color: #cbd2e6; font-size: .85rem; max-width: 42ch; }
+
+  .slide-overlay p {
+    margin: 0;
+    color: #cbd2e6;
+    font-size: .85rem;
+    max-width: 42ch;
+  }
 
   .carousel-progress {
     position: absolute;
@@ -414,8 +520,19 @@
     background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
     border-radius: 0 3px 3px 0;
   }
-  @keyframes carousel-progress { from { width: 0; } to { width: 100%; } }
-  .carousel-dots { display: flex; justify-content: center; gap: .5rem; margin-top: .9rem; }
+
+  @keyframes carousel-progress {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    margin-top: .9rem;
+  }
+
   .dot {
     width: 8px;
     height: 8px;
@@ -426,7 +543,11 @@
     cursor: pointer;
     transition: width .28s, background .28s;
   }
-  .dot.active { width: 30px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+  .dot.active {
+    width: 30px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
 
   .photo-btn {
     position: absolute;
@@ -448,10 +569,19 @@
     cursor: pointer;
     transition: background .25s, transform .25s;
   }
+
   .photo-btn:hover { background: rgba(8,145,178,.55); transform: translateY(-2px); }
   .photo-btn.show { display: inline-flex; }
 
-  .media-wrap { position: relative; overflow: hidden; background: #0c0c15; }
+  /* ============================================================
+     MEDIA WRAP + FALLBACK ART
+  ============================================================ */
+  .media-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #0c0c15;
+  }
+
   .media-wrap > img {
     position: relative;
     z-index: 2;
@@ -462,6 +592,7 @@
     opacity: 1;
     transition: opacity .4s, transform .6s;
   }
+
   .media-wrap.img-error > img { opacity: 0 !important; }
 
   .fallback-art {
@@ -476,6 +607,7 @@
     background: linear-gradient(135deg, #0e7490, #4f46e5);
     user-select: none;
   }
+
   .fallback-art.fb-data { background: linear-gradient(135deg, #0891b2, #4338ca); }
   .fallback-art.fb-web { background: linear-gradient(135deg, #b45309, #be185d); }
   .fallback-art.fb-ai { background: linear-gradient(135deg, #6d28d9, #0e7490); }
@@ -490,6 +622,7 @@
     color: #fff;
     opacity: .95;
   }
+
   .fallback-art small {
     display: block;
     margin-top: .35rem;
@@ -500,16 +633,27 @@
     opacity: .8;
     text-align: center;
   }
+
   .fallback-art .fb-inner { text-align: center; }
 
+  /* ============================================================
+     STATS STRIP
+  ============================================================ */
   .stats-wrap { padding: 1rem 0 0; }
-  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
   .stat {
     padding: 1.15rem 1.2rem;
     border-radius: 18px;
     border: 1px solid var(--border);
     background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
   }
+
   .stat strong {
     display: block;
     font-family: var(--font-display);
@@ -521,8 +665,18 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .stat span { display: block; margin-top: .25rem; color: var(--muted); font-size: .78rem; font-weight: 600; }
 
+  .stat span {
+    display: block;
+    margin-top: .25rem;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 600;
+  }
+
+  /* ============================================================
+     TECH MARQUEE
+  ============================================================ */
   .marquee {
     margin-top: 3rem;
     padding: 1rem 0;
@@ -533,14 +687,20 @@
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
+
   .marquee-track {
     display: flex;
     width: max-content;
     gap: 2.6rem;
     animation: marquee 28s linear infinite;
   }
+
   .marquee:hover .marquee-track { animation-play-state: paused; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
   .marquee-item {
     display: inline-flex;
     align-items: center;
@@ -552,6 +712,7 @@
     text-transform: uppercase;
     white-space: nowrap;
   }
+
   .marquee-item::before {
     content: '';
     width: 6px;
@@ -560,7 +721,15 @@
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
   }
 
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1.15rem; }
+  /* ============================================================
+     SKILLS
+  ============================================================ */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 1.15rem;
+  }
+
   .skill-card {
     padding: 1.4rem;
     border-radius: var(--radius);
@@ -568,7 +737,12 @@
     background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
     transition: border-color .25s, transform .25s;
   }
-  .skill-card:hover { border-color: rgba(34,211,238,.35); transform: translateY(-3px); }
+
+  .skill-card:hover {
+    border-color: rgba(34,211,238,.35);
+    transform: translateY(-3px);
+  }
+
   .skill-card h3 {
     display: flex;
     align-items: center;
@@ -579,8 +753,11 @@
     letter-spacing: -.01em;
     color: #dff6ff;
   }
+
   .skill-card h3 span { font-size: 1.05rem; }
+
   .pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+
   .pill {
     padding: .34rem .72rem;
     border-radius: 999px;
@@ -591,8 +768,16 @@
     font-weight: 600;
     transition: border-color .2s, background .2s, color .2s;
   }
-  .pill:hover { border-color: rgba(34,211,238,.45); background: rgba(34,211,238,.08); color: #e6fbff; }
 
+  .pill:hover {
+    border-color: rgba(34,211,238,.45);
+    background: rgba(34,211,238,.08);
+    color: #e6fbff;
+  }
+
+  /* ============================================================
+     PROJECTS
+  ============================================================ */
   .projects-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -601,7 +786,13 @@
     gap: 1rem;
     margin-bottom: 1rem;
   }
-  .filter-tabs { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+  }
+
   .filter-btn {
     display: inline-flex;
     align-items: center;
@@ -617,6 +808,7 @@
     cursor: pointer;
     transition: all .22s;
   }
+
   .filter-btn .count {
     display: inline-grid;
     place-items: center;
@@ -628,13 +820,16 @@
     font-size: .68rem;
     color: #cbd2e6;
   }
+
   .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
   .filter-btn.active {
     color: #fff;
     border-color: rgba(34,211,238,.55);
     background: linear-gradient(135deg, rgba(8,145,178,.35), rgba(124,58,237,.35));
     box-shadow: 0 8px 20px rgba(8,145,178,.16);
   }
+
   .filter-btn.active .count { background: rgba(255,255,255,.16); color: #fff; }
 
   .project-search {
@@ -647,6 +842,7 @@
     border: 1px solid var(--border);
     background: rgba(255,255,255,.03);
   }
+
   .project-search input {
     flex: 1;
     width: 100%;
@@ -657,9 +853,15 @@
     font: inherit;
     font-size: .82rem;
   }
+
   .project-search input::placeholder { color: #6f7893; }
 
-  .projects-count { color: var(--muted); font-size: .78rem; margin-bottom: 1.2rem; }
+  .projects-count {
+    color: var(--muted);
+    font-size: .78rem;
+    margin-bottom: 1.2rem;
+  }
+
   .projects-notice {
     padding: .8rem 1rem;
     margin-bottom: 1.2rem;
@@ -669,9 +871,15 @@
     color: #fde68a;
     font-size: .82rem;
   }
+
   .projects-notice a { color: #fff; font-weight: 700; }
 
-  .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
   .bento-card {
     position: relative;
     display: flex;
@@ -682,6 +890,7 @@
     background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
     transition: transform .3s, border-color .3s, box-shadow .3s;
   }
+
   .bento-card::before {
     content: '';
     position: absolute;
@@ -692,12 +901,15 @@
     transition: opacity .3s;
     background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(34,211,238,.13), transparent 42%);
   }
+
   .bento-card:hover {
     transform: translateY(-5px);
     border-color: rgba(34,211,238,.38);
     box-shadow: 0 26px 54px rgba(0,0,0,.38);
   }
+
   .bento-card:hover::before { opacity: 1; }
+
   .bento-card.featured { grid-column: span 2; }
 
   .project-media {
@@ -707,10 +919,14 @@
     cursor: pointer;
     outline: none;
   }
+
   .project-media:focus-visible { box-shadow: inset 0 0 0 2px rgba(34,211,238,.65); }
+
   .bento-card.featured .project-media { height: 235px; }
+
   .project-media .fallback-art { font-size: 2.6rem; }
 
+  /* Result images strip */
   .result-badge {
     position: absolute;
     z-index: 4;
@@ -725,6 +941,7 @@
     font-weight: 800;
     backdrop-filter: blur(8px);
   }
+
   .results-open {
     position: absolute;
     z-index: 4;
@@ -742,7 +959,12 @@
     backdrop-filter: blur(8px);
     transition: background .2s, border-color .2s, transform .2s;
   }
-  .results-open:hover { background: rgba(8,145,178,.6); border-color: var(--accent); transform: translateY(-1px); }
+
+  .results-open:hover {
+    background: rgba(8,145,178,.6);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
 
   .project-results {
     position: relative;
@@ -753,7 +975,9 @@
     overflow-x: auto;
     scrollbar-width: none;
   }
+
   .project-results::-webkit-scrollbar { display: none; }
+
   .result-thumb {
     flex: none;
     width: 54px;
@@ -767,9 +991,21 @@
     opacity: .62;
     transition: opacity .2s, border-color .2s, transform .2s;
   }
-  .result-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .result-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   .result-thumb:hover { opacity: 1; transform: translateY(-1px); }
-  .result-thumb.active { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34,211,238,.35); }
+
+  .result-thumb.active {
+    opacity: 1;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(34,211,238,.35);
+  }
 
   .project-body {
     position: relative;
@@ -779,7 +1015,15 @@
     flex: 1;
     padding: 1.05rem 1.2rem 1.25rem;
   }
-  .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .65rem; }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .65rem;
+  }
+
   .tag {
     display: inline-flex;
     padding: .22rem .62rem;
@@ -789,11 +1033,18 @@
     letter-spacing: .02em;
     border: 1px solid transparent;
   }
+
   .tag-data { color: #a5f3fc; background: rgba(34,211,238,.11); border-color: rgba(34,211,238,.25); }
   .tag-web { color: #fde68a; background: rgba(245,158,11,.11); border-color: rgba(245,158,11,.25); }
   .tag-ai { color: #ddd6fe; background: rgba(139,92,246,.13); border-color: rgba(139,92,246,.28); }
   .tag-other { color: #cbd5e1; background: rgba(148,163,184,.12); border-color: rgba(148,163,184,.22); }
-  .lang { font-size: .7rem; color: #7f89a6; font-weight: 700; }
+
+  .lang {
+    font-size: .7rem;
+    color: #7f89a6;
+    font-weight: 700;
+  }
+
   .project-title {
     margin: 0 0 .45rem;
     font-family: var(--font-display);
@@ -801,8 +1052,21 @@
     line-height: 1.28;
     letter-spacing: -.015em;
   }
-  .project-desc { margin: 0 0 .75rem; color: var(--muted); font-size: .84rem; flex: 1; }
-  .project-metrics { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .75rem; }
+
+  .project-desc {
+    margin: 0 0 .75rem;
+    color: var(--muted);
+    font-size: .84rem;
+    flex: 1;
+  }
+
+  .project-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin-bottom: .75rem;
+  }
+
   .project-metrics span {
     display: inline-flex;
     align-items: baseline;
@@ -814,12 +1078,14 @@
     color: var(--muted);
     font-size: .7rem;
   }
+
   .project-metrics strong {
     color: var(--good);
     font-family: var(--font-display);
     font-size: .82rem;
     letter-spacing: -.01em;
   }
+
   .project-note {
     margin: 0 0 .85rem;
     color: #b9c2da;
@@ -827,11 +1093,32 @@
     padding-left: .7rem;
     border-left: 2px solid rgba(34,211,238,.45);
   }
-  .project-links { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: auto; padding-top: .15rem; }
-  .project-links a { color: var(--accent); text-decoration: none; font-size: .78rem; font-weight: 800; transition: color .2s; }
-  .project-links a:hover { color: #fff; }
-  .projects-footer { display: flex; justify-content: center; margin-top: 2rem; }
 
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .9rem;
+    margin-top: auto;
+    padding-top: .15rem;
+  }
+
+  .project-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: .78rem;
+    font-weight: 800;
+    transition: color .2s;
+  }
+
+  .project-links a:hover { color: #fff; }
+
+  .projects-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  /* Loading skeletons */
   .skeleton-card {
     overflow: hidden;
     border-radius: var(--radius);
@@ -839,17 +1126,22 @@
     background: rgba(255,255,255,.025);
     padding: 0 0 1.2rem;
   }
+
   .sk {
     background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.09), rgba(255,255,255,.04));
     background-size: 200% 100%;
     animation: shimmer 1.4s linear infinite;
     border-radius: 8px;
   }
+
   .sk-img { height: 190px; border-radius: 0; margin-bottom: 1rem; }
   .sk-line { height: 12px; margin: 0 1.2rem .65rem; }
   .sk-line.short { width: 42%; }
   .sk-line.mid { width: 72%; }
-  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  @keyframes shimmer {
+    to { background-position: -200% 0; }
+  }
 
   .empty-state {
     grid-column: 1 / -1;
@@ -860,8 +1152,12 @@
     color: var(--muted);
     font-size: .9rem;
   }
+
   .empty-state strong { color: var(--text); display: block; margin-bottom: .35rem; }
 
+  /* ============================================================
+     LIGHTBOX (project outputs)
+  ============================================================ */
   .lightbox {
     position: fixed;
     inset: 0;
@@ -871,8 +1167,16 @@
     justify-content: center;
     padding: 1.2rem;
   }
+
   .lightbox[hidden] { display: none; }
-  .lightbox-backdrop { position: absolute; inset: 0; background: rgba(3,3,7,.86); backdrop-filter: blur(10px); }
+
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3,3,7,.86);
+    backdrop-filter: blur(10px);
+  }
+
   .lightbox-inner {
     position: relative;
     z-index: 2;
@@ -886,6 +1190,7 @@
     box-shadow: 0 34px 90px rgba(0,0,0,.7);
     overflow: hidden;
   }
+
   .lightbox-bar {
     display: flex;
     align-items: center;
@@ -895,6 +1200,7 @@
     border-bottom: 1px solid var(--border);
     background: #0d0d18;
   }
+
   .lightbox-bar strong {
     font-family: var(--font-display);
     font-size: .92rem;
@@ -903,6 +1209,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
   .lightbox-stage {
     position: relative;
     display: flex;
@@ -911,6 +1218,7 @@
     background: #06060b;
     min-height: 220px;
   }
+
   #lightboxImg {
     max-width: 100%;
     max-height: min(66vh, 640px);
@@ -918,6 +1226,7 @@
     display: block;
     transition: opacity .25s;
   }
+
   .lightbox-nav {
     position: absolute;
     top: 50%;
@@ -934,9 +1243,11 @@
     backdrop-filter: blur(8px);
     transition: background .2s, border-color .2s;
   }
+
   .lightbox-nav:hover { background: rgba(8,145,178,.6); border-color: var(--accent); }
   .lightbox-nav.prev { left: .7rem; }
   .lightbox-nav.next { right: .7rem; }
+
   .lightbox-foot {
     display: flex;
     align-items: center;
@@ -946,13 +1257,34 @@
     border-top: 1px solid var(--border);
     background: #0d0d18;
   }
-  #lightboxCounter { color: var(--muted); font-size: .74rem; font-weight: 700; white-space: nowrap; }
-  .lightbox-thumbs { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; }
+
+  #lightboxCounter {
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .lightbox-thumbs {
+    display: flex;
+    gap: .4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
   .lightbox-thumbs::-webkit-scrollbar { display: none; }
   .lightbox-thumbs .result-thumb { width: 58px; height: 42px; }
+
   body.lightbox-open { overflow: hidden; }
 
-  .timeline { position: relative; padding-left: 2rem; }
+  /* ============================================================
+     TIMELINE
+  ============================================================ */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
   .timeline::before {
     content: '';
     position: absolute;
@@ -963,6 +1295,7 @@
     border-radius: 2px;
     background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent);
   }
+
   .timeline-item {
     position: relative;
     padding: 1.35rem 1.4rem;
@@ -971,6 +1304,7 @@
     border: 1px solid var(--border);
     background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
   }
+
   .timeline-item::before {
     content: '';
     position: absolute;
@@ -983,6 +1317,7 @@
     border: 3px solid var(--bg);
     box-shadow: 0 0 0 4px rgba(34,211,238,.12);
   }
+
   .timeline-date {
     display: inline-flex;
     padding: .2rem .6rem;
@@ -995,14 +1330,26 @@
     font-weight: 800;
     letter-spacing: .03em;
   }
+
   .timeline-title {
     font-family: var(--font-display);
     font-size: 1.08rem;
     letter-spacing: -.015em;
     margin: 0 0 .15rem;
   }
-  .timeline-org { color: var(--muted); font-size: .85rem; margin-bottom: .75rem; }
-  .timeline-item ul { margin: 0; padding: 0; list-style: none; }
+
+  .timeline-org {
+    color: var(--muted);
+    font-size: .85rem;
+    margin-bottom: .75rem;
+  }
+
+  .timeline-item ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .timeline-item li {
     position: relative;
     padding-left: 1.15rem;
@@ -1010,8 +1357,18 @@
     color: #b7bfd7;
     font-size: .84rem;
   }
-  .timeline-item li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 
+  .timeline-item li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ============================================================
+     CONTACT
+  ============================================================ */
   .contact-card {
     position: relative;
     overflow: hidden;
@@ -1024,6 +1381,7 @@
       rgba(255,255,255,.03);
     text-align: center;
   }
+
   .contact-card h2 {
     font-family: var(--font-display);
     font-size: clamp(1.75rem, 3.2vw, 2.5rem);
@@ -1031,8 +1389,22 @@
     line-height: 1.12;
     margin: 0 0 .8rem;
   }
-  .contact-card p { max-width: 600px; margin: 0 auto 1.5rem; color: var(--muted); font-size: .94rem; }
-  .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-bottom: 1.6rem; }
+
+  .contact-card p {
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    color: var(--muted);
+    font-size: .94rem;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin-bottom: 1.6rem;
+  }
+
   .contact-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1041,7 +1413,13 @@
     color: var(--muted);
     font-size: .8rem;
   }
-  .contact-meta span { display: inline-flex; align-items: center; gap: .35rem; }
+
+  .contact-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+  }
+
   .contact-meta a { color: var(--accent); font-weight: 700; text-decoration: none; }
   .contact-meta a:hover { text-decoration: underline; }
 
@@ -1052,15 +1430,26 @@
     color: #7f89a6;
     font-size: .78rem;
   }
+
   footer strong { color: #cbd2e6; }
 
+  /* ============================================================
+     SCROLL REVEAL
+  ============================================================ */
   .js .reveal {
     opacity: 0;
     transform: translateY(22px);
     transition: opacity .7s ease, transform .7s ease;
   }
-  .js .reveal.visible { opacity: 1; transform: none; }
 
+  .js .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============================================================
+     BACK TO TOP / TOAST
+  ============================================================ */
   #backTop {
     position: fixed;
     left: 22px;
@@ -1080,6 +1469,7 @@
     transform: translateY(8px);
     transition: opacity .25s, transform .25s, border-color .25s;
   }
+
   #backTop.show { opacity: 1; pointer-events: auto; transform: none; }
   #backTop:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -1103,8 +1493,12 @@
     max-width: calc(100vw - 2rem);
     text-align: center;
   }
+
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ============================================================
+     FLOATING WHATSAPP BUTTON
+  ============================================================ */
   .wa-fab {
     position: fixed;
     right: 86px;
@@ -1121,9 +1515,17 @@
     box-shadow: 0 14px 34px rgba(37,211,102,.32);
     transition: transform .25s, box-shadow .25s;
   }
-  .wa-fab:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 18px 40px rgba(37,211,102,.45); }
+
+  .wa-fab:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 18px 40px rgba(37,211,102,.45);
+  }
+
   .wa-fab .wa-icon { width: 24px; height: 24px; }
 
+  /* ============================================================
+     AI CHAT
+  ============================================================ */
   .chat-fab {
     position: fixed;
     right: 22px;
@@ -1144,8 +1546,14 @@
     box-shadow: 0 14px 34px rgba(8,145,178,.34);
     transition: transform .25s, box-shadow .25s;
   }
-  .chat-fab:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 40px rgba(124,58,237,.4); }
+
+  .chat-fab:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(124,58,237,.4);
+  }
+
   .chat-fab .fab-icon { font-size: 1.05rem; line-height: 1; }
+
   .fab-ping {
     position: absolute;
     inset: 0;
@@ -1154,6 +1562,7 @@
     pointer-events: none;
     animation: ping 2.6s infinite;
   }
+
   @keyframes ping {
     0% { transform: scale(1); opacity: .65; }
     80%, 100% { transform: scale(1.28); opacity: 0; }
@@ -1179,7 +1588,12 @@
     transform-origin: bottom right;
     transition: opacity .24s, transform .24s;
   }
-  .chat-panel.open { opacity: 1; pointer-events: auto; transform: none; }
+
+  .chat-panel.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
 
   .chat-header {
     display: flex;
@@ -1192,6 +1606,7 @@
       radial-gradient(240px 100px at 100% 100%, rgba(139,92,246,.16), transparent 70%),
       #0d0d18;
   }
+
   .chat-avatar {
     width: 42px;
     height: 42px;
@@ -1200,8 +1615,11 @@
     border: 1px solid var(--border-strong);
     font-size: 1rem;
   }
+
   .chat-avatar .fallback-art { font-size: .95rem; }
+
   .chat-title { min-width: 0; flex: 1; }
+
   .chat-title strong {
     display: block;
     font-family: var(--font-display);
@@ -1209,6 +1627,7 @@
     line-height: 1.15;
     letter-spacing: -.01em;
   }
+
   .chat-title span {
     display: inline-flex;
     align-items: center;
@@ -1217,6 +1636,7 @@
     font-size: .68rem;
     font-weight: 600;
   }
+
   .chat-title span::before {
     content: '';
     width: 6px;
@@ -1224,7 +1644,9 @@
     border-radius: 50%;
     background: var(--good);
   }
+
   .chat-header-actions { display: flex; gap: .3rem; }
+
   .icon-btn {
     width: 32px;
     height: 32px;
@@ -1236,7 +1658,12 @@
     cursor: pointer;
     transition: background .2s, color .2s, border-color .2s;
   }
-  .icon-btn:hover { color: #fff; background: rgba(255,255,255,.06); border-color: var(--border); }
+
+  .icon-btn:hover {
+    color: #fff;
+    background: rgba(255,255,255,.06);
+    border-color: var(--border);
+  }
 
   .chat-messages {
     flex: 1;
@@ -1248,14 +1675,35 @@
     scrollbar-width: thin;
     scrollbar-color: rgba(255,255,255,.16) transparent;
   }
-  .chat-messages::-webkit-scrollbar { width: 6px; }
-  .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 999px; }
 
-  .msg { display: flex; margin-bottom: .65rem; animation: msgIn .25s ease both; }
-  @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .chat-messages::-webkit-scrollbar { width: 6px; }
+  .chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.16);
+    border-radius: 999px;
+  }
+
+  .msg {
+    display: flex;
+    margin-bottom: .65rem;
+    animation: msgIn .25s ease both;
+  }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
   .msg.user { justify-content: flex-end; }
-  .msg-inner { display: flex; flex-direction: column; gap: .4rem; max-width: 88%; }
+
+  .msg-inner {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    max-width: 88%;
+  }
+
   .msg.user .msg-inner { align-items: flex-end; }
+
   .bubble {
     padding: .62rem .82rem;
     border-radius: 16px;
@@ -1264,12 +1712,14 @@
     word-wrap: break-word;
     overflow-wrap: anywhere;
   }
+
   .msg.bot .bubble {
     color: #e4e8f5;
     background: rgba(255,255,255,.065);
     border: 1px solid rgba(255,255,255,.08);
     border-top-left-radius: 5px;
   }
+
   .msg.user .bubble {
     color: #fff;
     background: linear-gradient(135deg, #0891b2, #6d28d9);
@@ -1277,7 +1727,12 @@
     box-shadow: 0 8px 20px rgba(8,145,178,.18);
   }
 
-  .msg-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .msg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+
   .msg-action {
     display: inline-flex;
     align-items: center;
@@ -1292,11 +1747,32 @@
     font-weight: 800;
     transition: background .2s, border-color .2s, color .2s;
   }
-  .msg-action:hover { background: rgba(34,211,238,.16); border-color: rgba(34,211,238,.6); color: #fff; }
-  .msg-action.wa { border-color: rgba(37,211,102,.4); background: rgba(37,211,102,.1); color: #a7f3d0; }
-  .msg-action.wa:hover { background: rgba(37,211,102,.2); border-color: rgba(37,211,102,.75); color: #fff; }
 
-  .typing .bubble { display: inline-flex; align-items: center; gap: .28rem; padding: .7rem .8rem; }
+  .msg-action:hover {
+    background: rgba(34,211,238,.16);
+    border-color: rgba(34,211,238,.6);
+    color: #fff;
+  }
+
+  .msg-action.wa {
+    border-color: rgba(37,211,102,.4);
+    background: rgba(37,211,102,.1);
+    color: #a7f3d0;
+  }
+
+  .msg-action.wa:hover {
+    background: rgba(37,211,102,.2);
+    border-color: rgba(37,211,102,.75);
+    color: #fff;
+  }
+
+  .typing .bubble {
+    display: inline-flex;
+    align-items: center;
+    gap: .28rem;
+    padding: .7rem .8rem;
+  }
+
   .typing .bubble span {
     width: 6px;
     height: 6px;
@@ -1304,8 +1780,10 @@
     background: #9aa1b8;
     animation: typingDot 1s infinite ease-in-out;
   }
+
   .typing .bubble span:nth-child(2) { animation-delay: .14s; }
   .typing .bubble span:nth-child(3) { animation-delay: .28s; }
+
   @keyframes typingDot {
     0%, 60%, 100% { transform: translateY(0); opacity: .45; }
     30% { transform: translateY(-4px); opacity: 1; }
@@ -1319,7 +1797,9 @@
     border-top: 1px solid var(--border);
     scrollbar-width: none;
   }
+
   .chat-chips::-webkit-scrollbar { display: none; }
+
   .chip-btn {
     display: inline-flex;
     align-items: center;
@@ -1337,9 +1817,24 @@
     white-space: nowrap;
     transition: border-color .2s, background .2s, color .2s;
   }
-  .chip-btn:hover { color: #fff; border-color: rgba(34,211,238,.5); background: rgba(34,211,238,.1); }
-  .chip-btn.chip-wa { border-color: rgba(37,211,102,.45); background: rgba(37,211,102,.09); color: #a7f3d0; }
-  .chip-btn.chip-wa:hover { border-color: rgba(37,211,102,.75); background: rgba(37,211,102,.18); color: #fff; }
+
+  .chip-btn:hover {
+    color: #fff;
+    border-color: rgba(34,211,238,.5);
+    background: rgba(34,211,238,.1);
+  }
+
+  .chip-btn.chip-wa {
+    border-color: rgba(37,211,102,.45);
+    background: rgba(37,211,102,.09);
+    color: #a7f3d0;
+  }
+
+  .chip-btn.chip-wa:hover {
+    border-color: rgba(37,211,102,.75);
+    background: rgba(37,211,102,.18);
+    color: #fff;
+  }
 
   .chat-form {
     display: flex;
@@ -1348,6 +1843,7 @@
     border-top: 1px solid var(--border);
     background: #0c0c16;
   }
+
   .chat-form input {
     flex: 1;
     min-width: 0;
@@ -1361,8 +1857,14 @@
     font-size: .8rem;
     transition: border-color .2s, background .2s;
   }
-  .chat-form input:focus { border-color: rgba(34,211,238,.55); background: rgba(255,255,255,.055); }
+
+  .chat-form input:focus {
+    border-color: rgba(34,211,238,.55);
+    background: rgba(255,255,255,.055);
+  }
+
   .chat-form input::placeholder { color: #6f7893; }
+
   .chat-form button {
     width: 40px;
     height: 40px;
@@ -1375,8 +1877,13 @@
     cursor: pointer;
     transition: transform .2s, box-shadow .2s;
   }
-  .chat-form button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(124,58,237,.35); }
 
+  .chat-form button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(124,58,237,.35);
+  }
+
+  /* Settings overlay */
   .chat-settings {
     position: absolute;
     inset: 0;
@@ -1389,12 +1896,46 @@
     background: rgba(8,8,14,.98);
     backdrop-filter: blur(10px);
   }
-  .settings-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-  .settings-head strong { font-family: var(--font-display); font-size: .95rem; }
-  .chat-settings p { margin: 0; color: var(--muted); font-size: .72rem; line-height: 1.5; }
-  .switch-row { display: flex; align-items: center; gap: .55rem; font-size: .78rem; font-weight: 700; color: #d7dcf0; }
+
+  .settings-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  .settings-head strong {
+    font-family: var(--font-display);
+    font-size: .95rem;
+  }
+
+  .chat-settings p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .72rem;
+    line-height: 1.5;
+  }
+
+  .switch-row {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-size: .78rem;
+    font-weight: 700;
+    color: #d7dcf0;
+  }
+
   .switch-row input { accent-color: var(--accent); width: 16px; height: 16px; }
-  .field { display: flex; flex-direction: column; gap: .3rem; color: var(--muted); font-size: .7rem; font-weight: 700; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    color: var(--muted);
+    font-size: .7rem;
+    font-weight: 700;
+  }
+
   .field input {
     padding: .6rem .7rem;
     border-radius: 10px;
@@ -1405,9 +1946,18 @@
     font: inherit;
     font-size: .78rem;
   }
+
   .field input:focus { border-color: rgba(34,211,238,.55); }
-  .settings-error { color: var(--danger); font-size: .72rem; font-weight: 700; min-height: 1em; }
+
+  .settings-error {
+    color: var(--danger);
+    font-size: .72rem;
+    font-weight: 700;
+    min-height: 1em;
+  }
+
   .settings-actions { display: flex; gap: .5rem; }
+
   .btn-small {
     padding: .5rem .85rem;
     border-radius: 10px;
@@ -1420,12 +1970,15 @@
     cursor: pointer;
     transition: border-color .2s, background .2s;
   }
+
   .btn-small.primary {
     border-color: rgba(34,211,238,.5);
     background: linear-gradient(135deg, rgba(8,145,178,.45), rgba(124,58,237,.45));
     color: #fff;
   }
+
   .btn-small:hover { border-color: var(--accent); }
+
   .settings-note {
     margin-top: auto !important;
     padding-top: .6rem;
@@ -1434,17 +1987,34 @@
     font-size: .66rem !important;
   }
 
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
   @media (max-width: 1040px) {
     .bento-grid { grid-template-columns: repeat(2, 1fr); }
     .bento-card.featured { grid-column: span 2; }
   }
+
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 6.3rem; gap: 2.6rem; }
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding-top: 6.3rem;
+      gap: 2.6rem;
+    }
+
     .hero-summary { margin-inline: auto; }
     .hero-actions, .hero-mini { justify-content: center; }
-    .hero-visual { width: min(520px, 100%); margin-inline: auto; }
+
+    .hero-visual {
+      width: min(520px, 100%);
+      margin-inline: auto;
+    }
+
     .carousel { height: 440px; min-height: 0; }
+
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
     .nav-links {
       position: absolute;
       top: 100%;
@@ -1459,43 +2029,85 @@
       background: rgba(7,7,11,.98);
       backdrop-filter: blur(18px);
     }
+
     .nav-links.open { display: flex; }
-    .nav-links li a:not(.btn) { display: block; padding: .65rem .4rem; font-size: .92rem; }
+
+    .nav-links li a:not(.btn) {
+      display: block;
+      padding: .65rem .4rem;
+      font-size: .92rem;
+    }
+
     .nav-links li .btn { width: 100%; margin-top: .4rem; }
+
     .mobile-toggle { display: block; }
   }
+
   @media (max-width: 760px) {
     section { padding: 4.2rem 0; }
+
     .bento-grid { grid-template-columns: 1fr; }
     .bento-card.featured { grid-column: span 1; }
     .bento-card.featured .project-media { height: 210px; }
+
     .projects-toolbar { align-items: stretch; }
     .project-search { width: 100%; }
+
     .timeline { padding-left: 1.4rem; }
     .timeline-item::before { left: -1.83rem; }
-    .chat-panel { right: 10px; left: 10px; bottom: 78px; width: auto; height: min(600px, calc(100vh - 100px)); }
-    .chat-fab { right: 14px; bottom: 14px; padding: .8rem .95rem; }
-    .wa-fab { right: 76px; bottom: 14px; width: 46px; height: 46px; }
+
+    .chat-panel {
+      right: 10px;
+      left: 10px;
+      bottom: 78px;
+      width: auto;
+      height: min(600px, calc(100vh - 100px));
+    }
+
+    .chat-fab {
+      right: 14px;
+      bottom: 14px;
+      padding: .8rem .95rem;
+    }
+
+    .wa-fab {
+      right: 76px;
+      bottom: 14px;
+      width: 46px;
+      height: 46px;
+    }
+
     #backTop { left: 14px; bottom: 14px; }
+
     .lightbox { padding: .6rem; }
   }
+
   @media (max-width: 560px) {
     .container { width: calc(100% - 1.7rem); }
+
     .hero h1 { font-size: 2.25rem; }
     .hero-role { font-size: .98rem; }
+
     .carousel { height: 390px; border-radius: 22px; }
     .slide-overlay { padding: 1.6rem 1.1rem 1.15rem; }
+
     .stats-grid { gap: .7rem; }
     .stat { padding: .9rem .9rem; }
+
     .chat-fab .fab-label { display: none; }
     .chat-fab { padding: .9rem; }
     .chat-fab .fab-icon { font-size: 1.15rem; }
+
     .contact-actions .btn { width: 100%; }
+
     .projects-toolbar { flex-direction: column; align-items: stretch; }
   }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: .001ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: .001ms !important;
@@ -1506,6 +2118,7 @@
 </head>
 
 <body>
+  <!-- ================= WHATSAPP SVG SYMBOL ================= -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
     <symbol id="icon-whatsapp" viewBox="0 0 24 24">
       <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
@@ -1516,12 +2129,15 @@
   <canvas id="particleCanvas" aria-hidden="true"></canvas>
 
   <div class="content">
+    <!-- ================= NAVBAR ================= -->
     <nav class="navbar" id="navbar">
       <a href="#about" class="logo" aria-label="Dhanu home">
         <span class="logo-mark">D</span>
         <span>Dhanu<span class="gradient-text">.</span></span>
       </a>
+
       <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -1529,29 +2145,41 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><button class="btn btn-primary btn-sm" id="navChatBtn" type="button">💬 Chat with Dhanu</button></li>
+        <li>
+          <button class="btn btn-primary btn-sm" id="navChatBtn" type="button">💬 Chat with Dhanu</button>
+        </li>
       </ul>
     </nav>
 
     <main>
+      <!-- ================= HERO ================= -->
       <section class="hero container" id="about">
         <div class="hero-copy">
           <div class="hero-badge">
             <span class="pulse-dot"></span>
             UK Graduate Route Visa Ready
           </div>
-          <h1><span class="gradient-text">Dhanunjaya Rao Thandra</span></h1>
-          <p class="hero-role">MSc Data Science <span>·</span> Machine Learning <span>·</span> Forecasting & Analytics</p>
+
+          <h1>
+            <span class="gradient-text">Dhanunjaya Rao Thandra</span>
+          </h1>
+
+          <p class="hero-role">
+            MSc Data Science <span>·</span> Machine Learning <span>·</span> Forecasting & Analytics
+          </p>
+
           <p class="hero-summary">
             Results-driven MSc Data Science postgraduate at the University of Hertfordshire with strong expertise in Machine Learning, Predictive Modelling, Feature Engineering and Advanced Statistical Analysis. Hands-on experience building end-to-end data pipelines, time-series forecasting models and evaluating XGBoost/Scikit-learn solutions — plus multiple UK Ltd company websites.
           </p>
+
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">🚀 View Projects</a>
             <a href="Dhanunjaya.pdf" class="btn btn-outline" download>📄 Download CV</a>
             <button class="btn btn-glow" id="heroChatBtn" type="button">💬 Chat with Dhanu AI</button>
           </div>
+
           <div class="hero-mini">
-            <span>📍 <strong>Luton, UK</strong></span>
+            <span>📍 <strong>Hatfield, UK</strong></span>
             <span>
               <svg class="wa-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
               <strong>+44 7553 399929</strong>
@@ -1563,9 +2191,16 @@
 
         <div class="hero-visual">
           <div class="carousel" id="heroCarousel" aria-label="Portfolio highlights carousel">
+            <!-- Slide 1: Profile -->
             <div class="slide active" data-index="0">
               <div class="media-wrap fb-profile">
-                <img data-profile src="profile.jpg" alt="Dhanunjaya Rao Thandra" onerror="imgFail(this)" onload="imgOk(this)">
+                <img
+                  data-profile
+                  src="profile.jpg"
+                  alt="Dhanunjaya Rao Thandra"
+                  onerror="imgFail(this)"
+                  onload="imgOk(this)"
+                >
                 <div class="fallback-art fb-profile">
                   <div class="fb-inner">
                     <span class="monogram">DRT</span>
@@ -1580,9 +2215,17 @@
               </div>
             </div>
 
+            <!-- Slide 2: Web Designer -->
             <div class="slide" data-index="1">
               <div class="media-wrap">
-                <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80" alt="Website design and development workspace" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)" onload="imgOk(this)">
+                <img
+                  src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80"
+                  alt="Website design and development workspace"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="imgFail(this)"
+                  onload="imgOk(this)"
+                >
                 <div class="fallback-art fb-web"><span>🌐</span></div>
               </div>
               <div class="slide-overlay">
@@ -1592,9 +2235,17 @@
               </div>
             </div>
 
+            <!-- Slide 3: Data Scientist -->
             <div class="slide" data-index="2">
               <div class="media-wrap">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Analytics dashboard with charts" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)" onload="imgOk(this)">
+                <img
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+                  alt="Analytics dashboard with charts"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="imgFail(this)"
+                  onload="imgOk(this)"
+                >
                 <div class="fallback-art fb-data"><span>📊</span></div>
               </div>
               <div class="slide-overlay">
@@ -1604,9 +2255,17 @@
               </div>
             </div>
 
+            <!-- Slide 4: Forecasting -->
             <div class="slide" data-index="3">
               <div class="media-wrap">
-                <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1200&q=80" alt="Charts and forecasting analysis" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)" onload="imgOk(this)">
+                <img
+                  src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1200&q=80"
+                  alt="Charts and forecasting analysis"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="imgFail(this)"
+                  onload="imgOk(this)"
+                >
                 <div class="fallback-art fb-data"><span>📈</span></div>
               </div>
               <div class="slide-overlay">
@@ -1616,9 +2275,17 @@
               </div>
             </div>
 
+            <!-- Slide 5: Generative AI / Vision -->
             <div class="slide" data-index="4">
               <div class="media-wrap">
-                <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80" alt="Artificial intelligence and computer vision" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)" onload="imgOk(this)">
+                <img
+                  src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80"
+                  alt="Artificial intelligence and computer vision"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="imgFail(this)"
+                  onload="imgOk(this)"
+                >
                 <div class="fallback-art fb-ai"><span>🤖</span></div>
               </div>
               <div class="slide-overlay">
@@ -1628,9 +2295,17 @@
               </div>
             </div>
 
+            <!-- Slide 6: UK / Work -->
             <div class="slide" data-index="5">
               <div class="media-wrap">
-                <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80" alt="London, United Kingdom" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)" onload="imgOk(this)">
+                <img
+                  src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80"
+                  alt="London, United Kingdom"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="imgFail(this)"
+                  onload="imgOk(this)"
+                >
                 <div class="fallback-art fb-other"><span>🇬🇧</span></div>
               </div>
               <div class="slide-overlay">
@@ -1639,24 +2314,42 @@
                 <p>Graduate Visa Route eligible · Data roles, forecasting projects and website design for UK businesses.</p>
               </div>
             </div>
+
             <div class="carousel-progress" id="carouselProgress"></div>
           </div>
 
           <div class="carousel-dots" id="carouselDots" aria-label="Carousel navigation"></div>
-          <button class="photo-btn" id="photoBtn" type="button" title="Set your profile photo (local preview)">📷 Add profile photo</button>
+
+          <button class="photo-btn" id="photoBtn" type="button" title="Set your profile photo (local preview)">
+            📷 Add profile photo
+          </button>
           <input type="file" id="photoInput" accept="image/*" hidden>
         </div>
       </section>
 
+      <!-- ================= STATS ================= -->
       <div class="stats-wrap container">
         <div class="stats-grid">
-          <div class="stat reveal"><strong><span data-count="8">0</span>+</strong><span>GitHub projects</span></div>
-          <div class="stat reveal"><strong><span data-count="3">0</span>+</strong><span>UK Ltd company websites</span></div>
-          <div class="stat reveal"><strong><span data-count="0.94" data-decimals="2">0</span></strong><span>Best R² — XGBoost capstone</span></div>
-          <div class="stat reveal"><strong><span data-count="98">0</span>%+</strong><span>On-time stock distribution</span></div>
+          <div class="stat reveal">
+            <strong><span data-count="8">0</span>+</strong>
+            <span>GitHub projects</span>
+          </div>
+          <div class="stat reveal">
+            <strong><span data-count="3">0</span>+</strong>
+            <span>UK Ltd company websites</span>
+          </div>
+          <div class="stat reveal">
+            <strong><span data-count="0.94" data-decimals="2">0</span></strong>
+            <span>Best R² — XGBoost capstone</span>
+          </div>
+          <div class="stat reveal">
+            <strong><span data-count="98">0</span>%+</strong>
+            <span>On-time stock distribution</span>
+          </div>
         </div>
       </div>
 
+      <!-- ================= TECH MARQUEE ================= -->
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
           <span class="marquee-item">Python</span>
@@ -1671,6 +2364,7 @@
           <span class="marquee-item">Git & GitHub</span>
           <span class="marquee-item">Excel Analytics</span>
           <span class="marquee-item">UK Website Design</span>
+
           <span class="marquee-item">Python</span>
           <span class="marquee-item">SQL</span>
           <span class="marquee-item">XGBoost</span>
@@ -1686,13 +2380,17 @@
         </div>
       </div>
 
+      <!-- ================= SKILLS ================= -->
       <section id="skills">
         <div class="container">
           <div class="section-head reveal">
             <div class="section-label">Capabilities</div>
             <h2 class="section-title">Technical Skills</h2>
-            <p class="section-sub">A practical toolkit spanning data engineering, machine learning, forecasting, statistical evaluation and business analytics.</p>
+            <p class="section-sub">
+              A practical toolkit spanning data engineering, machine learning, forecasting, statistical evaluation and business analytics.
+            </p>
           </div>
+
           <div class="skills-grid">
             <div class="skill-card reveal">
               <h3><span>💻</span> Programming & Databases</h3>
@@ -1703,6 +2401,7 @@
                 <span class="pill">SAP</span>
               </div>
             </div>
+
             <div class="skill-card reveal">
               <h3><span>🤖</span> Machine Learning & AI</h3>
               <div class="pills">
@@ -1714,6 +2413,7 @@
                 <span class="pill">Neural Networks</span>
               </div>
             </div>
+
             <div class="skill-card reveal">
               <h3><span>📈</span> Data Engineering & Analytics</h3>
               <div class="pills">
@@ -1724,6 +2424,7 @@
                 <span class="pill">Statistical Testing</span>
               </div>
             </div>
+
             <div class="skill-card reveal">
               <h3><span>🧪</span> Model Evaluation & Tools</h3>
               <div class="pills">
@@ -1740,6 +2441,7 @@
         </div>
       </section>
 
+      <!-- ================= PROJECTS ================= -->
       <section id="projects">
         <div class="container">
           <div class="section-head reveal">
@@ -1758,6 +2460,7 @@
               <button class="filter-btn" data-filter="ai" type="button">Gen AI & Vision <span class="count">–</span></button>
               <button class="filter-btn" data-filter="other" type="button">Other <span class="count">–</span></button>
             </div>
+
             <label class="project-search" for="projectSearch">
               <span aria-hidden="true">🔍</span>
               <input id="projectSearch" type="search" placeholder="Search projects…" autocomplete="off">
@@ -1768,23 +2471,42 @@
           <div class="projects-notice" id="projectsNotice" hidden></div>
 
           <div class="bento-grid" id="projectsGrid">
-            <div class="skeleton-card"><div class="sk sk-img"></div><div class="sk sk-line short"></div><div class="sk sk-line mid"></div><div class="sk sk-line"></div></div>
-            <div class="skeleton-card"><div class="sk sk-img"></div><div class="sk sk-line short"></div><div class="sk sk-line mid"></div><div class="sk sk-line"></div></div>
-            <div class="skeleton-card"><div class="sk sk-img"></div><div class="sk sk-line short"></div><div class="sk sk-line mid"></div><div class="sk sk-line"></div></div>
+            <div class="skeleton-card">
+              <div class="sk sk-img"></div>
+              <div class="sk sk-line short"></div>
+              <div class="sk sk-line mid"></div>
+              <div class="sk sk-line"></div>
+            </div>
+            <div class="skeleton-card">
+              <div class="sk sk-img"></div>
+              <div class="sk sk-line short"></div>
+              <div class="sk sk-line mid"></div>
+              <div class="sk sk-line"></div>
+            </div>
+            <div class="skeleton-card">
+              <div class="sk sk-img"></div>
+              <div class="sk sk-line short"></div>
+              <div class="sk sk-line mid"></div>
+              <div class="sk sk-line"></div>
+            </div>
           </div>
 
           <div class="projects-footer">
-            <a class="btn btn-outline" href="https://github.com/Dhanunjaya36" target="_blank" rel="noopener">🐙 View all repositories on GitHub</a>
+            <a class="btn btn-outline" href="https://github.com/Dhanunjaya36" target="_blank" rel="noopener">
+              🐙 View all repositories on GitHub
+            </a>
           </div>
         </div>
       </section>
 
+      <!-- ================= EXPERIENCE ================= -->
       <section id="experience">
         <div class="container">
           <div class="section-head reveal">
             <div class="section-label">Career</div>
             <h2 class="section-title">Professional Experience</h2>
           </div>
+
           <div class="timeline">
             <div class="timeline-item reveal">
               <div class="timeline-date">Jan 2024 – Dec 2024</div>
@@ -1801,21 +2523,24 @@
         </div>
       </section>
 
+      <!-- ================= EDUCATION ================= -->
       <section id="education">
         <div class="container">
           <div class="section-head reveal">
             <div class="section-label">Academic</div>
             <h2 class="section-title">Education</h2>
           </div>
+
           <div class="timeline">
             <div class="timeline-item reveal">
               <div class="timeline-date">Jan 2025 – Jan 2027</div>
               <h3 class="timeline-title">Master of Science (MSc) in Data Science</h3>
-              <div class="timeline-org">University of Hertfordshire · Luton, UK</div>
+              <div class="timeline-org">University of Hertfordshire · Hatfield, UK</div>
               <ul>
                 <li>Relevant modules: Machine Learning & Neural Networks, Data Mining & Discovery, Data Handling & Visualisation, Applied Data Analytics.</li>
               </ul>
             </div>
+
             <div class="timeline-item reveal">
               <div class="timeline-date">2019 – 2023</div>
               <h3 class="timeline-title">Bachelor of Technology (BTech) in Electronics & Communication</h3>
@@ -1829,12 +2554,16 @@
         </div>
       </section>
 
+      <!-- ================= CONTACT ================= -->
       <section id="contact">
         <div class="container">
           <div class="contact-card reveal">
             <div class="section-label" style="justify-content:center;">Get in touch</div>
             <h2>Let's build something <span class="gradient-text">data-driven</span>.</h2>
-            <p>Open to Data Analyst, Data Scientist, Machine Learning and Web roles in the UK — plus freelance website design and data projects.</p>
+            <p>
+              Open to Data Analyst, Data Scientist, Machine Learning and Web roles in the UK — plus freelance website design and data projects.
+            </p>
+
             <div class="contact-actions">
               <a class="btn btn-primary" href="mailto:anandhidiya@gmail.com">📧 Email Dhanu</a>
               <a class="btn btn-whatsapp" href="https://wa.me/447553399929?text=Hi%20Dhanu%2C%20I%20found%20your%20portfolio%20website%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">
@@ -1845,8 +2574,9 @@
               <a class="btn btn-outline" href="https://github.com/Dhanunjaya36" target="_blank" rel="noopener">🐙 GitHub</a>
               <button class="btn btn-glow" id="contactChatBtn" type="button">💬 Chat with Dhanu AI</button>
             </div>
+
             <div class="contact-meta">
-              <span>📍 Luton, UK</span>
+              <span>📍 Hatfield, UK</span>
               <span>🛂 UK Graduate Route Visa ready</span>
               <span>
                 <svg class="wa-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
@@ -1867,6 +2597,7 @@
     </footer>
   </div>
 
+  <!-- ================= LIGHTBOX ================= -->
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Project outputs viewer">
     <div class="lightbox-backdrop" data-close-lightbox></div>
     <div class="lightbox-inner">
@@ -1886,13 +2617,23 @@
     </div>
   </div>
 
+  <!-- ================= BACK TO TOP / TOAST ================= -->
   <button id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <a class="wa-fab" href="https://wa.me/447553399929?text=Hi%20Dhanu%2C%20I%20found%20your%20portfolio%20website%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Chat with Dhanu on WhatsApp (+44 7553 399929)" title="WhatsApp Dhanu — +44 7553 399929">
+  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+  <a
+    class="wa-fab"
+    href="https://wa.me/447553399929?text=Hi%20Dhanu%2C%20I%20found%20your%20portfolio%20website%20and%20would%20like%20to%20connect."
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat with Dhanu on WhatsApp (+44 7553 399929)"
+    title="WhatsApp Dhanu — +44 7553 399929"
+  >
     <svg class="wa-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
   </a>
 
+  <!-- ================= AI CHAT ================= -->
   <button class="chat-fab" id="chatFab" type="button" aria-label="Chat with Dhanu AI">
     <span class="fab-ping" aria-hidden="true"></span>
     <span class="fab-icon" aria-hidden="true">💬</span>
@@ -1902,39 +2643,69 @@
   <div class="chat-panel" id="chatPanel" aria-hidden="true" aria-label="Dhanu AI chat">
     <div class="chat-header">
       <div class="chat-avatar media-wrap">
-        <img data-profile src="profile.jpg" alt="Dhanu" onerror="imgFail(this)" onload="imgOk(this)">
+        <img
+          data-profile
+          src="profile.jpg"
+          alt="Dhanu"
+          onerror="imgFail(this)"
+          onload="imgOk(this)"
+        >
         <div class="fallback-art fb-profile"><span>D</span></div>
       </div>
+
       <div class="chat-title">
         <strong>Dhanu AI</strong>
         <span>Online · portfolio assistant</span>
       </div>
+
       <div class="chat-header-actions">
         <button class="icon-btn" id="chatSettingsBtn" type="button" title="Live AI settings" aria-label="Live AI settings">⚙</button>
         <button class="icon-btn" id="chatCloseBtn" type="button" title="Close chat" aria-label="Close chat">✕</button>
       </div>
     </div>
+
     <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
     <div class="chat-chips" id="chatChips"></div>
+
     <form class="chat-form" id="chatForm" autocomplete="off">
       <input id="chatInput" type="text" placeholder="Ask about skills, projects, hiring…" aria-label="Message Dhanu AI">
       <button type="submit" aria-label="Send message">➤</button>
     </form>
+
+    <!-- Optional live AI settings -->
     <div class="chat-settings" id="chatSettings" hidden>
       <div class="settings-head">
         <strong>Live AI (optional)</strong>
         <button class="icon-btn" id="settingsCloseBtn" type="button" aria-label="Close settings">✕</button>
       </div>
-      <p>Connect an OpenAI-compatible key to let the chat answer with live AI. The key is stored in this browser tab only (sessionStorage) and sent only to the API endpoint.</p>
-      <label class="switch-row" for="aiEnabled"><input type="checkbox" id="aiEnabled"><span>Use live AI responses</span></label>
-      <label class="field" for="aiKey">API key<input type="password" id="aiKey" placeholder="sk-..." autocomplete="off"></label>
-      <label class="field" for="aiModel">Model<input type="text" id="aiModel" value="gpt-4o-mini" autocomplete="off"></label>
+      <p>
+        Connect an OpenAI-compatible key to let the chat answer with live AI. The key is stored in this browser tab only (sessionStorage) and sent only to the API endpoint. For production, route calls through your own backend.
+      </p>
+
+      <label class="switch-row" for="aiEnabled">
+        <input type="checkbox" id="aiEnabled">
+        <span>Use live AI responses</span>
+      </label>
+
+      <label class="field" for="aiKey">
+        API key
+        <input type="password" id="aiKey" placeholder="sk-..." autocomplete="off">
+      </label>
+
+      <label class="field" for="aiModel">
+        Model
+        <input type="text" id="aiModel" value="gpt-4o-mini" autocomplete="off">
+      </label>
+
       <div class="settings-error" id="settingsError"></div>
+
       <div class="settings-actions">
         <button class="btn-small primary" id="aiSaveBtn" type="button">Save</button>
         <button class="btn-small" id="aiClearBtn" type="button">Clear</button>
       </div>
-      <p class="settings-note">Without a key, the built-in assistant answers instantly using Dhanu's profile.</p>
+
+      <p class="settings-note">Never share your API key publicly. Without a key, the built-in assistant answers instantly using Dhanu's profile.</p>
     </div>
   </div>
 
@@ -1942,9 +2713,20 @@
   (function () {
     'use strict';
 
+    /* ============================================================
+       HELPERS
+    ============================================================ */
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
+
     const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     const GITHUB_USER = 'Dhanunjaya36';
@@ -1952,13 +2734,20 @@
     const GITHUB_URL = 'https://github.com/Dhanunjaya36';
     const EMAIL = 'anandhidiya@gmail.com';
     const RESUME_FILE = 'Dhanunjaya.pdf';
+
     const WHATSAPP_DISPLAY = '+44 7553 399929';
     const WHATSAPP_NUMBER = '447553399929';
-    const WHATSAPP_URL = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent("Hi Dhanu, I found your portfolio website and would like to connect.");
+    const WHATSAPP_URL = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' +
+      encodeURIComponent("Hi Dhanu, I found your portfolio website and would like to connect.");
+
+    /* WhatsApp SVG markup for dynamically created buttons */
     const WA_SVG = '<svg class="wa-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>';
 
     $('#year').textContent = String(new Date().getFullYear());
 
+    /* ============================================================
+       TOAST
+    ============================================================ */
     let toastTimer = null;
     function toast(message) {
       const el = $('#toast');
@@ -1969,118 +2758,265 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    /* ================= PARTICLES ================= */
+    /* ============================================================
+       PARTICLES
+    ============================================================ */
     (function initParticles() {
       const canvas = $('#particleCanvas');
-      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!canvas) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
       const ctx = canvas.getContext('2d');
-      let width = 0, height = 0, particles = [], rafId = null;
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let rafId = null;
+
       const count = window.innerWidth < 700 ? 34 : 62;
-      const connectionDist = 145, mouseRadius = 150;
+      const connectionDist = 145;
+      const mouseRadius = 150;
       const mouse = { x: null, y: null };
 
-      function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
       function createParticles() {
         particles = [];
-        for (let i = 0; i < count; i++) particles.push({ x: Math.random()*width, y: Math.random()*height, vx: (Math.random()-.5)*.42, vy: (Math.random()-.5)*.42, r: Math.random()*1.8+.8 });
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42,
+            vy: (Math.random() - 0.5) * 0.42,
+            r: Math.random() * 1.8 + 0.8
+          });
+        }
       }
+
       function draw() {
-        ctx.clearRect(0,0,width,height);
+        ctx.clearRect(0, 0, width, height);
+
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          p.x += p.vx; p.y += p.vy;
+          p.x += p.vx;
+          p.y += p.vy;
+
           if (p.x < 0 || p.x > width) p.vx *= -1;
           if (p.y < 0 || p.y > height) p.vy *= -1;
+
           if (mouse.x !== null) {
-            const dx = p.x - mouse.x, dy = p.y - mouse.y, dist = Math.sqrt(dx*dx+dy*dy);
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
             if (dist < mouseRadius && dist > 0.01) {
               const force = (mouseRadius - dist) / mouseRadius;
-              p.x += (dx/dist)*force*1.6; p.y += (dy/dist)*force*1.6;
+              p.x += (dx / dist) * force * 1.6;
+              p.y += (dy / dist) * force * 1.6;
             }
           }
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = 'rgba(34,211,238,.62)'; ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.62)';
+          ctx.fill();
         }
+
         for (let i = 0; i < particles.length; i++) {
-          for (let j = i+1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y, dist = Math.sqrt(dx*dx+dy*dy);
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
             if (dist < connectionDist) {
-              ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
-              ctx.strokeStyle = 'rgba(139,92,246,' + ((1 - dist/connectionDist)*.34) + ')'; ctx.lineWidth = .8; ctx.stroke();
+              const opacity = (1 - dist / connectionDist) * 0.34;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = 'rgba(139, 92, 246, ' + opacity + ')';
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
             }
           }
         }
+
         rafId = requestAnimationFrame(draw);
       }
-      function start() { if (rafId) cancelAnimationFrame(rafId); draw(); }
-      resize(); createParticles(); start();
-      window.addEventListener('resize', () => { resize(); createParticles(); });
-      window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-      window.addEventListener('pointerleave', () => { mouse.x = null; mouse.y = null; });
-      document.addEventListener('visibilitychange', () => { if (document.hidden) { if (rafId) cancelAnimationFrame(rafId); rafId = null; } else if (!rafId) start(); });
+
+      function start() {
+        if (rafId) cancelAnimationFrame(rafId);
+        draw();
+      }
+
+      resize();
+      createParticles();
+      start();
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+
+      window.addEventListener('pointermove', (event) => {
+        mouse.x = event.clientX;
+        mouse.y = event.clientY;
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!rafId) {
+          start();
+        }
+      });
     })();
 
-    /* ================= NAV / SCROLL ================= */
-    const navbar = $('#navbar'), navLinks = $('#navLinks'), mobileToggle = $('#mobileToggle');
+    /* ============================================================
+       NAVBAR / SCROLL / BACK TO TOP
+    ============================================================ */
+    const navbar = $('#navbar');
+    const navLinks = $('#navLinks');
+    const mobileToggle = $('#mobileToggle');
+
     mobileToggle.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       mobileToggle.setAttribute('aria-expanded', String(open));
     });
-    navLinks.addEventListener('click', (e) => {
-      if (e.target.closest('a')) { navLinks.classList.remove('open'); mobileToggle.setAttribute('aria-expanded', 'false'); }
+
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        navLinks.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
     });
 
-    const progressBar = $('#scrollProgress'), backTop = $('#backTop');
+    const progressBar = $('#scrollProgress');
+    const backTop = $('#backTop');
+
     function updateScrollUI() {
-      const doc = document.documentElement, max = doc.scrollHeight - doc.clientHeight, pct = max > 0 ? (doc.scrollTop/max)*100 : 0;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
       if (progressBar) progressBar.style.width = pct + '%';
       if (backTop) backTop.classList.toggle('show', doc.scrollTop > 650);
       if (navbar) navbar.classList.toggle('scrolled', doc.scrollTop > 20);
     }
+
     window.addEventListener('scroll', updateScrollUI, { passive: true });
     updateScrollUI();
-    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    /* ================= REVEAL / COUNTERS ================= */
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       REVEAL ON SCROLL
+    ============================================================ */
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
       });
-    }, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
-    function observeReveals(root = document) { $$('.reveal:not(.visible)', root).forEach((el) => revealObserver.observe(el)); }
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    function observeReveals(root = document) {
+      $$('.reveal:not(.visible)', root).forEach((el) => revealObserver.observe(el));
+    }
+
     observeReveals();
 
+    /* ============================================================
+       ANIMATED COUNTERS
+    ============================================================ */
     function animateCounter(el) {
-      const target = parseFloat(el.dataset.count || '0'), decimals = parseInt(el.dataset.decimals || '0', 10), duration = 1400, start = performance.now();
+      const target = parseFloat(el.dataset.count || '0');
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const duration = 1400;
+      const start = performance.now();
+
       function step(now) {
-        const p = Math.min(1, (now - start)/duration), eased = 1 - Math.pow(1 - p, 3);
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
         el.textContent = (target * eased).toFixed(decimals);
-        if (p < 1) requestAnimationFrame(step); else el.textContent = target.toFixed(decimals);
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target.toFixed(decimals);
+        }
       }
+
       requestAnimationFrame(step);
     }
+
     const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) { animateCounter(entry.target); counterObserver.unobserve(entry.target); } });
-    }, { threshold: .45 });
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.45 });
+
     $$('[data-count]').forEach((el) => counterObserver.observe(el));
 
-    /* ================= PROFILE PHOTO ================= */
-    const PROFILE_KEY = 'dhanu_profile_v1', photoBtn = $('#photoBtn'), photoInput = $('#photoInput');
+    /* ============================================================
+       PROFILE PHOTO (default file + local uploader preview)
+    ============================================================ */
+    const PROFILE_KEY = 'dhanu_profile_v1';
+    const photoBtn = $('#photoBtn');
+    const photoInput = $('#photoInput');
+
     const profileImgs = () => $$('img[data-profile]');
+
     function updatePhotoBtn() {
       if (!photoBtn) return;
-      const hasError = profileImgs().some((img) => { const wrap = img.closest('.media-wrap'); return wrap && wrap.classList.contains('img-error'); });
+      const hasError = profileImgs().some((img) => {
+        const wrap = img.closest('.media-wrap');
+        return wrap && wrap.classList.contains('img-error');
+      });
       photoBtn.classList.toggle('show', hasError || new URLSearchParams(location.search).has('setup'));
     }
+
     window.addEventListener('profile-fail', updatePhotoBtn);
-    function setProfileSrc(src) { profileImgs().forEach((img) => { img.style.opacity = '0'; img.src = src; }); }
+
+    function setProfileSrc(src) {
+      profileImgs().forEach((img) => {
+        img.style.opacity = '0';
+        img.src = src;
+      });
+    }
+
     function checkInitialProfile() {
       profileImgs().forEach((img) => {
-        if (img.complete && img.naturalWidth === 0) { const wrap = img.closest('.media-wrap'); if (wrap) wrap.classList.add('img-error'); img.style.opacity = '0'; }
+        if (img.complete && img.naturalWidth === 0) {
+          const wrap = img.closest('.media-wrap');
+          if (wrap) wrap.classList.add('img-error');
+          img.style.opacity = '0';
+        }
       });
       updatePhotoBtn();
     }
-    try { const stored = localStorage.getItem(PROFILE_KEY); if (stored && stored.startsWith('data:image')) setProfileSrc(stored); } catch (err) {}
+
+    try {
+      const stored = localStorage.getItem(PROFILE_KEY);
+      if (stored && stored.startsWith('data:image')) {
+        setProfileSrc(stored);
+      }
+    } catch (err) {
+      console.warn('Profile storage unavailable:', err);
+    }
+
     setTimeout(checkInitialProfile, 500);
+
     function resizeImageFile(file, maxSize = 700) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -2090,65 +3026,129 @@
           img.onerror = () => reject(new Error('Image decode failed'));
           img.onload = () => {
             const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-            const canvas = document.createElement('canvas'); canvas.width = Math.round(img.width*scale); canvas.height = Math.round(img.height*scale);
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', .86));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.86));
           };
           img.src = reader.result;
         };
         reader.readAsDataURL(file);
       });
     }
+
     photoBtn.addEventListener('click', () => photoInput.click());
-    photoInput.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0]; if (!file) return;
-      if (!file.type.startsWith('image/')) { toast('Please choose an image file'); e.target.value = ''; return; }
+
+    photoInput.addEventListener('change', async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        toast('Please choose an image file');
+        event.target.value = '';
+        return;
+      }
+
       try {
-        const dataUrl = await resizeImageFile(file); setProfileSrc(dataUrl);
-        try { localStorage.setItem(PROFILE_KEY, dataUrl); toast('Profile photo updated for this browser ✓'); }
-        catch { toast('Photo applied for this session'); }
-        setTimeout(() => { updatePhotoBtn(); photoBtn.classList.remove('show'); }, 700);
-      } catch { toast('Could not load that image'); }
-      e.target.value = '';
+        const dataUrl = await resizeImageFile(file);
+        setProfileSrc(dataUrl);
+
+        try {
+          localStorage.setItem(PROFILE_KEY, dataUrl);
+          toast('Profile photo updated for this browser ✓');
+        } catch (storageErr) {
+          toast('Photo applied for this session — file too large to store');
+        }
+
+        setTimeout(() => {
+          updatePhotoBtn();
+          photoBtn.classList.remove('show');
+        }, 700);
+      } catch (err) {
+        console.error(err);
+        toast('Could not load that image');
+      }
+
+      event.target.value = '';
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.shiftKey && e.key.toLowerCase() === 'p') {
+
+    /* Shift+P = open photo picker (for changing later) */
+    document.addEventListener('keydown', (event) => {
+      if (event.shiftKey && event.key.toLowerCase() === 'p') {
         const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
-        if (tag !== 'input' && tag !== 'textarea') { e.preventDefault(); photoInput.click(); }
+        if (tag !== 'input' && tag !== 'textarea') {
+          event.preventDefault();
+          photoInput.click();
+        }
       }
     });
 
-    /* ================= CAROUSEL ================= */
+    /* ============================================================
+       HERO CAROUSEL (6 images, changes every 3 seconds)
+    ============================================================ */
     (function initCarousel() {
-      const carousel = $('#heroCarousel'); if (!carousel) return;
-      const slides = $$('.slide', carousel), dotsWrap = $('#carouselDots'), progress = $('#carouselProgress');
-      let current = 0, timer = null;
+      const carousel = $('#heroCarousel');
+      if (!carousel) return;
+
+      const slides = $$('.slide', carousel);
+      const dotsWrap = $('#carouselDots');
+      const progress = $('#carouselProgress');
+      let current = 0;
+      let timer = null;
+
       slides.forEach((_, index) => {
-        const dot = document.createElement('button'); dot.type = 'button'; dot.className = 'dot' + (index === 0 ? ' active' : '');
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (index === 0 ? ' active' : '');
         dot.setAttribute('aria-label', 'Show slide ' + (index + 1));
-        dot.addEventListener('click', () => { goTo(index); startAuto(); });
+        dot.addEventListener('click', () => {
+          goTo(index);
+          startAuto();
+        });
         dotsWrap.appendChild(dot);
       });
+
       const dots = $$('.dot', dotsWrap);
+
       function goTo(index) {
         current = (index + slides.length) % slides.length;
         slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
         dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
       }
+
       function restartProgress() {
         if (!progress) return;
-        progress.style.animation = 'none'; void progress.offsetWidth;
+        progress.style.animation = 'none';
+        void progress.offsetWidth;
         progress.style.animation = 'carousel-progress 3s linear forwards';
       }
+
       function startAuto() {
-        clearInterval(timer); restartProgress();
-        timer = setInterval(() => { goTo(current + 1); restartProgress(); }, 3000);
+        clearInterval(timer);
+        restartProgress();
+        timer = setInterval(() => {
+          goTo(current + 1);
+          restartProgress();
+        }, 3000);
       }
-      goTo(0); startAuto();
-      document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else startAuto(); });
+
+      goTo(0);
+      startAuto();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          clearInterval(timer);
+        } else {
+          startAuto();
+        }
+      });
     })();
 
-    /* ================= PROJECTS + RESULTS FIX ================= */
+    /* ============================================================
+       PROJECTS — LIVE GITHUB SYNC + RESULTS FOLDER OUTPUTS
+    ============================================================ */
     const CURATED_ORDER = [
       'aqi-forecasting-project',
       'lectricity-demand-forecasting',
@@ -2163,65 +3163,116 @@
     const CURATED = {
       'aqi-forecasting-project': {
         title: 'Air Quality Index Forecasting — MSc Capstone',
-        cat: 'data', tag: 'MSc Capstone', lang: 'Python',
+        cat: 'data',
+        tag: 'MSc Capstone',
+        lang: 'Python',
         desc: 'Engineered 44 time-series features (lags, rolling statistics, cyclical encoding, interactions) and evaluated 6 regressors with a strict chronological 70/10/20 split to prevent look-ahead bias.',
-        metrics: [['0.9436','R²'],['0.3109','RMSE'],['14.89%','MAPE']],
+        metrics: [
+          ['0.9436', 'R²'],
+          ['0.3109', 'RMSE'],
+          ['14.89%', 'MAPE']
+        ],
         note: 'XGBoost outperformed baselines by 7.6% after systematic tuning; paired t-tests confirmed significance (p < 0.001).'
       },
       'lectricity-demand-forecasting': {
         title: 'Electricity Demand Forecasting',
-        cat: 'data', tag: 'Time-Series', lang: 'Python',
+        cat: 'data',
+        tag: 'Time-Series',
+        lang: 'Python',
         desc: 'Forecasting pipeline for electricity demand — exploratory analysis, feature engineering and model comparison in Python notebooks.'
       },
       'generative-modelling-assignment': {
         title: 'Generative Modelling Assignment',
-        cat: 'ai', tag: 'Generative AI', lang: 'Python',
+        cat: 'ai',
+        tag: 'Generative AI',
+        lang: 'Python',
         desc: 'Generative modelling experiments with training notebooks, model implementations and result visualisations.'
       },
       'Semantic-Segmentation': {
         title: 'Semantic Segmentation',
-        cat: 'ai', tag: 'Computer Vision', lang: 'Python',
+        cat: 'ai',
+        tag: 'Computer Vision',
+        lang: 'Python',
         desc: 'Image semantic-segmentation pipeline covering data preparation, model training, evaluation and visual outputs.'
       },
       'ANDD-LTD': {
         title: 'ANDD Ltd — UK Company Website',
-        cat: 'web', tag: 'UK Website', lang: 'HTML/CSS',
+        cat: 'web',
+        tag: 'UK Website',
+        lang: 'HTML/CSS',
         desc: 'Responsive website build for ANDD Ltd, a UK-registered company. Front-end code and deployment assets on GitHub.'
       },
       'FKVAR-LTD': {
         title: 'FKVAR Ltd — UK Company Website',
-        cat: 'web', tag: 'UK Website', lang: 'HTML/CSS',
+        cat: 'web',
+        tag: 'UK Website',
+        lang: 'HTML/CSS',
         desc: 'Responsive commercial website for FKVAR Ltd, a UK-registered company, with modern layout and GitHub-hosted code.'
       },
       'PKBA-LTD': {
         title: 'PKBA Ltd — UK Company Website',
-        cat: 'web', tag: 'UK Website', lang: 'HTML/CSS',
+        cat: 'web',
+        tag: 'UK Website',
+        lang: 'HTML/CSS',
         desc: 'Business website repository for PKBA Ltd, designed for a clean, mobile-friendly company presence.'
       },
       'SAJL-LTD': {
         title: 'SAJL Ltd — UK Company Website',
-        cat: 'web', tag: 'UK Website', lang: 'HTML/CSS',
+        cat: 'web',
+        tag: 'UK Website',
+        lang: 'HTML/CSS',
         desc: 'Website build for SAJL Ltd, a UK-registered company — responsive pages, branding and GitHub deployment.'
       }
     };
 
-    const projectState = { all: [], filter: 'all', q: '', loading: true, error: null };
-    const projectsGrid = $('#projectsGrid'), projectsCount = $('#projectsCount'), projectsNotice = $('#projectsNotice');
-    const projectSearch = $('#projectSearch'), filterTabs = $('#filterTabs');
-    const RESULTS_CACHE_KEY = 'dhanu_repo_outputs_v4';
+    const projectState = {
+      all: [],
+      filter: 'all',
+      q: '',
+      loading: true,
+      error: null
+    };
 
-    function iconFor(cat) { return cat === 'data' ? '📊' : cat === 'web' ? '🌐' : cat === 'ai' ? '🤖' : '🧩'; }
-    function tagFor(cat) { return cat === 'data' ? 'Data & ML' : cat === 'web' ? 'UK Website' : cat === 'ai' ? 'Gen AI & Vision' : 'Project'; }
-    function prettyName(name) {
-      return String(name || '').replace(/[-_]+/g, ' ').split(' ').filter(Boolean).map((w) => /^(ltd|aqi|ml|ai|uk|sql|api|cv)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+    const projectsGrid = $('#projectsGrid');
+    const projectsCount = $('#projectsCount');
+    const projectsNotice = $('#projectsNotice');
+    const projectSearch = $('#projectSearch');
+    const filterTabs = $('#filterTabs');
+
+    function iconFor(cat) {
+      if (cat === 'data') return '📊';
+      if (cat === 'web') return '🌐';
+      if (cat === 'ai') return '🤖';
+      return '🧩';
     }
+
+    function tagFor(cat) {
+      if (cat === 'data') return 'Data & ML';
+      if (cat === 'web') return 'UK Website';
+      if (cat === 'ai') return 'Gen AI & Vision';
+      return 'Project';
+    }
+
+    function prettyName(name) {
+      return String(name || '')
+        .replace(/[-_]+/g, ' ')
+        .split(' ')
+        .filter(Boolean)
+        .map((word) => {
+          if (/^(ltd|aqi|ml|ai|uk|sql|api|cv)$/i.test(word)) return word.toUpperCase();
+          return word.charAt(0).toUpperCase() + word.slice(1);
+        })
+        .join(' ');
+    }
+
     function categorizeRepo(repo) {
-      const t = (repo.name + ' ' + (repo.description||'') + ' ' + (repo.language||'')).toLowerCase();
-      if (/(website|landing|site|html|css|javascript|ltd)/.test(t)) return 'web';
-      if (/(gan|generative|segment|vision|neural|deep|ai)/.test(t)) return 'ai';
-      if (/(forecast|data|ml|machine|analytics|aqi|electric|pandas|python|sql|regression|timeseries|time-series)/.test(t)) return 'data';
+      const text = (repo.name + ' ' + (repo.description || '') + ' ' + (repo.language || '')).toLowerCase();
+      if (/(website|landing|site|html|css|javascript|ltd)/.test(text)) return 'web';
+      if (/(gan|generative|segment|vision|neural|deep|ai)/.test(text)) return 'ai';
+      if (/(forecast|data|ml|machine|analytics|aqi|electric|pandas|python|sql|regression|timeseries|time-series)/.test(text)) return 'data';
       return 'other';
     }
+
     function buildItem(repo) {
       const curated = CURATED[repo.name] || {};
       const cat = curated.cat || categorizeRepo(repo);
@@ -2229,137 +3280,125 @@
         name: repo.name,
         title: curated.title || prettyName(repo.name),
         desc: curated.desc || repo.description || 'Project repository — open on GitHub to explore the code, notebooks and results.',
-        cat, tag: curated.tag || tagFor(cat), lang: repo.language || curated.lang || '',
-        metrics: curated.metrics || [], note: curated.note || '',
+        cat: cat,
+        tag: curated.tag || tagFor(cat),
+        lang: repo.language || curated.lang || '',
+        metrics: curated.metrics || [],
+        note: curated.note || '',
         url: repo.html_url || ('https://github.com/' + GITHUB_USER + '/' + repo.name),
-        homepage: repo.homepage || '', updated: repo.pushed_at || repo.updated_at || '',
+        homepage: repo.homepage || '',
+        updated: repo.pushed_at || repo.updated_at || '',
         branch: repo.default_branch || 'main',
         og: 'https://opengraph.githubassets.com/1/' + GITHUB_USER + '/' + repo.name,
-        results: [], readmeImage: null, image: null,
+        results: [],
+        readmeImage: null,
+        image: null,
         featured: repo.name === 'aqi-forecasting-project'
       };
     }
+
     function fallbackItems() {
       return CURATED_ORDER.map((name) => {
         const c = CURATED[name] || {};
         return {
-          name, title: c.title || prettyName(name), desc: c.desc || 'Highlighted project — view code and results on GitHub.',
-          cat: c.cat || 'data', tag: c.tag || 'Project', lang: c.lang || '', metrics: c.metrics || [], note: c.note || '',
-          url: 'https://github.com/' + GITHUB_USER + '/' + name, homepage: '', updated: '', branch: 'main',
+          name: name,
+          title: c.title || prettyName(name),
+          desc: c.desc || 'Highlighted project — view the code and results on GitHub.',
+          cat: c.cat || 'data',
+          tag: c.tag || 'Project',
+          lang: c.lang || '',
+          metrics: c.metrics || [],
+          note: c.note || '',
+          url: 'https://github.com/' + GITHUB_USER + '/' + name,
+          homepage: '',
+          updated: '',
+          branch: 'main',
           og: 'https://opengraph.githubassets.com/1/' + GITHUB_USER + '/' + name,
-          results: [], readmeImage: null, image: 'https://opengraph.githubassets.com/1/' + GITHUB_USER + '/' + name,
+          results: [],
+          readmeImage: null,
+          image: 'https://opengraph.githubassets.com/1/' + GITHUB_USER + '/' + name,
           featured: name === 'aqi-forecasting-project'
         };
       });
     }
 
-    async function fetchWithTimeout(url, ms = 9000) {
-      const controller = new AbortController(), timer = setTimeout(() => controller.abort(), ms);
-      try { return await fetch(url, { signal: controller.signal }); } finally { clearTimeout(timer); }
+    async function fetchWithTimeout(url, ms = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
     }
+
     function rawFileUrl(repoName, branch, path) {
       const encodedPath = String(path).split('/').map(encodeURIComponent).join('/');
-      return 'https://raw.githubusercontent.com/' + GITHUB_USER + '/' + repoName + '/' + encodeURIComponent(branch || 'main') + '/' + encodedPath;
+      return 'https://raw.githubusercontent.com/' + GITHUB_USER + '/' + repoName + '/' +
+        encodeURIComponent(branch || 'main') + '/' + encodedPath;
     }
 
+    /* Find output images inside the repository's results folder (and similar) */
     const IMG_EXT_RE = /\.(png|jpe?g|webp|gif)$/i;
-    const BAD_IMG_PATH_RE = /(node_modules|\.github\/|vendor\/|favicon\.ico|badge|shields\.io)/i;
-
-    function loadResultsCache() { try { return JSON.parse(localStorage.getItem(RESULTS_CACHE_KEY) || '{}'); } catch { return {}; } }
-    function saveResultsCache(c) { try { localStorage.setItem(RESULTS_CACHE_KEY, JSON.stringify(c)); } catch {} }
-
-    function scoreResultPath(path) {
-      const low = path.toLowerCase();
-      let score = 0;
-      if (/(^|\/)results?\//.test(low)) score += 120;
-      if (/(^|\/)outputs?\//.test(low)) score += 80;
-      if (/(^|\/)(plots?|figures?|charts?|graphs?|visuals?|images?|screenshots?)\//.test(low)) score += 50;
-      if (/(forecast|prediction|predicted|actual|confusion|roc|auc|residual|importance|metric|comparison|accuracy|loss|training|eda|correlation|heatmap|trend|distribution|home|preview|screenshot)/.test(low)) score += 25;
-      if (/(^|\/)readme/.test(low) || /docs?\//.test(low)) score -= 80;
-      score -= Math.min(path.split('/').length, 8);
-      return score;
-    }
-
-    async function fetchDirContents(repoName, branch, dirPath) {
-      const url = `https://api.github.com/repos/${GITHUB_USER}/${repoName}/contents/${dirPath}?ref=${encodeURIComponent(branch || 'main')}`;
-      try {
-        const res = await fetchWithTimeout(url, 8000);
-        if (res.status === 403) throw new Error('RATE_LIMIT');
-        if (!res.ok) return null;
-        return await res.json();
-      } catch (err) { if (err.message === 'RATE_LIMIT') throw err; return null; }
-    }
+    const BAD_IMG_PATH_RE = /(node_modules|\.github\/|vendor\/|dist\/|build\/|favicon|logo|banner|badge|icon-|sprite)/i;
 
     async function fetchResultImages(repoName, branch) {
       const b = branch || 'main';
-      const cache = loadResultsCache();
-      const cacheKey = `${repoName}:${b}`;
-      const cached = cache[cacheKey];
-      if (cached && cached.time && (Date.now() - cached.time) < 30 * 60 * 1000) return cached.images || [];
+      const url = 'https://api.github.com/repos/' + GITHUB_USER + '/' + repoName +
+        '/git/trees/' + encodeURIComponent(b) + '?recursive=1';
 
       try {
-        /* 1) Try directly the results/ folder first (fast + 1 API call) */
-        const folderNames = ['results', 'Results', 'RESULT', 'outputs', 'output'];
-        let resultPaths = [];
+        const res = await fetchWithTimeout(url, 8000);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const tree = Array.isArray(data.tree) ? data.tree : [];
 
-        for (const folder of folderNames) {
-          let list;
-          try { list = await fetchDirContents(repoName, b, folder); } catch (rateErr) { throw rateErr; }
-          if (!list) continue;
-          const items = Array.isArray(list) ? list : [list];
+        const images = tree
+          .filter((node) => node.type === 'blob' && IMG_EXT_RE.test(node.path) && !BAD_IMG_PATH_RE.test(node.path))
+          .map((node) => node.path);
 
-          for (const item of items) {
-            if (item.type === 'file' && IMG_EXT_RE.test(item.name) && !BAD_IMG_PATH_RE.test(item.path || item.name)) {
-              resultPaths.push(item.path || (folder + '/' + item.name));
-            } else if (item.type === 'dir') {
-              /* Check one level inside results/plots, results/figures etc */
-              const sub = await fetchDirContents(repoName, b, item.path).catch(() => null);
-              if (Array.isArray(sub)) {
-                for (const s of sub) {
-                  if (s.type === 'file' && IMG_EXT_RE.test(s.name) && !BAD_IMG_PATH_RE.test(s.path || s.name)) {
-                    resultPaths.push(s.path || (item.path + '/' + s.name));
-                  }
-                }
-              }
-            }
-          }
-          if (resultPaths.length) break;
-        }
+        if (!images.length) return [];
 
-        /* 2) Fallback: recursive tree to find any results/screenshots images */
-        if (!resultPaths.length) {
-          const treeUrl = `https://api.github.com/repos/${GITHUB_USER}/${repoName}/git/trees/${encodeURIComponent(b)}?recursive=1`;
-          const res = await fetchWithTimeout(treeUrl, 9000);
-          if (res.status === 403) throw new Error('RATE_LIMIT');
-          if (res.ok) {
-            const data = await res.json();
-            const tree = Array.isArray(data.tree) ? data.tree : [];
-            const images = tree
-              .filter((n) => n.type === 'blob' && IMG_EXT_RE.test(n.path) && !BAD_IMG_PATH_RE.test(n.path))
-              .map((n) => ({ path: n.path, score: scoreResultPath(n.path) }))
-              .sort((a, b2) => b2.score - a.score || a.path.localeCompare(b2.path));
-            resultPaths = images.slice(0, 12).map((x) => x.path);
-          }
-        }
+        const scored = images.map((path) => {
+          const low = path.toLowerCase();
+          let score = 0;
 
-        const images = resultPaths.slice(0, 12).map((p) => rawFileUrl(repoName, b, p));
-        cache[cacheKey] = { time: Date.now(), images };
-        saveResultsCache(cache);
-        return images;
+          /* Highest priority: anything inside a results folder */
+          if (/(^|\/)results?\//.test(low)) score += 100;
+          if (/(^|\/)outputs?\//.test(low)) score += 70;
+          if (/(^|\/)(plots?|figures?|charts?|graphs?|visuals?|images?)\//.test(low)) score += 40;
+
+          /* Result-like filenames */
+          if (/(forecast|prediction|predicted|actual|confusion|roc|auc|residual|importance|metric|comparison|accuracy|loss|training|eda|correlation|heatmap|trend|distribution)/.test(low)) score += 25;
+          if (/screenshot/.test(low)) score += 10;
+
+          /* Avoid README / docs illustrations */
+          if (/(^|\/)readme/.test(low) || /docs?\//.test(low)) score -= 80;
+
+          /* Prefer shallower paths slightly */
+          score -= Math.min(path.split('/').length, 8);
+
+          return { path, score };
+        });
+
+        scored.sort((a, b2) => b2.score - a.score || a.path.localeCompare(b2.path));
+
+        return scored.slice(0, 8).map((entry) => rawFileUrl(repoName, b, entry.path));
       } catch (err) {
-        if (err.message === 'RATE_LIMIT') {
-          await delay(1200);
-        }
         return [];
       }
     }
 
     function extractFirstImage(markdown) {
-      const candidates = []; let match;
+      const candidates = [];
+      let match;
+
       const mdRe = /!\[[^\]]*\]\(\s*([^)\s]+)(?:\s+["'][^"']*["'])?\s*\)/g;
       while ((match = mdRe.exec(markdown))) candidates.push(match[1]);
+
       const htmlRe = /<img[^>]+src\s*=\s*["']([^"']+)["'][^>]*>/gi;
       while ((match = htmlRe.exec(markdown))) candidates.push(match[1]);
+
       for (const src of candidates) {
         if (!src) continue;
         if (/(shields\.io|badgen\.net|badge|visitor|komarev|github-readme-stats|streak-stats|top-langs)/i.test(src)) continue;
@@ -2368,12 +3407,14 @@
       }
       return null;
     }
+
     async function attachReadmeImage(item, branch) {
       const b = branch || 'main';
       const urls = [
         'https://raw.githubusercontent.com/' + GITHUB_USER + '/' + item.name + '/' + b + '/README.md',
         'https://raw.githubusercontent.com/' + GITHUB_USER + '/' + item.name + '/' + b + '/readme.md'
       ];
+
       for (const url of urls) {
         try {
           const res = await fetchWithTimeout(url, 4500);
@@ -2381,34 +3422,28 @@
           const text = await res.text();
           const src = extractFirstImage(text);
           if (!src) return null;
-          if (/^https?:\/\//i.test(src)) return src;
-          return rawFileUrl(item.name, b, src.replace(/^\.?\//, ''));
-        } catch (err) {}
-      }
-      return null;
-    }
 
-    /* Concurrency limiter so GitHub never rate-limits the remaining projects */
-    async function runQueue(tasks, limit = 2) {
-      const results = [];
-      let i = 0;
-      async function worker() {
-        while (i < tasks.length) {
-          const idx = i++;
-          try { results[idx] = await tasks[idx](); } catch (err) { results[idx] = null; }
+          if (/^https?:\/\//i.test(src)) return src;
+
+          const cleanPath = src.replace(/^\.?\//, '');
+          return rawFileUrl(item.name, b, cleanPath);
+        } catch (err) {
+          /* try next */
         }
       }
-      await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, worker));
-      return results;
+      return null;
     }
 
     function cardHTML(item) {
       const results = item.results || [];
       const mainSrc = item.image || item.og;
-      const thumbs = results.slice(0, 6);
+      const thumbs = results.slice(0, 4);
       const hasResults = results.length > 0;
+
       const metrics = (item.metrics && item.metrics.length)
-        ? '<div class="project-metrics">' + item.metrics.map((m) => '<span><strong>'+esc(m[0])+'</strong> '+esc(m[1])+'</span>').join('') + '</div>'
+        ? '<div class="project-metrics">' + item.metrics.map((m) =>
+            '<span><strong>' + esc(m[0]) + '</strong> ' + esc(m[1]) + '</span>'
+          ).join('') + '</div>'
         : '';
 
       return (
@@ -2447,38 +3482,59 @@
 
     function updateFilterCounts() {
       const counts = { all: projectState.all.length, data: 0, web: 0, ai: 0, other: 0 };
-      projectState.all.forEach((item) => { if (counts[item.cat] !== undefined) counts[item.cat]++; });
+      projectState.all.forEach((item) => {
+        if (counts[item.cat] !== undefined) counts[item.cat]++;
+      });
+
       $$('.filter-btn', filterTabs).forEach((btn) => {
-        const countEl = $('.count', btn); if (!countEl) return;
-        const key = btn.dataset.filter; countEl.textContent = counts[key] !== undefined ? counts[key] : 0;
+        const countEl = $('.count', btn);
+        if (!countEl) return;
+        const key = btn.dataset.filter;
+        countEl.textContent = counts[key] !== undefined ? counts[key] : 0;
       });
     }
 
     function renderProjects() {
       if (projectState.loading) return;
-      const activeFilter = projectState.filter, q = projectState.q.trim().toLowerCase();
+
+      const activeFilter = projectState.filter;
+      const q = projectState.q.trim().toLowerCase();
+
       let list = projectState.all.filter((item) => activeFilter === 'all' || item.cat === activeFilter);
+
       if (q) {
         list = list.filter((item) => {
           const haystack = [item.title, item.desc, item.name, item.lang, item.tag, item.note].join(' ').toLowerCase();
           return haystack.includes(q);
         });
       }
+
       updateFilterCounts();
+
       if (!list.length) {
-        projectsGrid.innerHTML = '<div class="empty-state"><strong>No matching projects</strong>Try another category or clear the search box.</div>';
+        projectsGrid.innerHTML =
+          '<div class="empty-state">' +
+            '<strong>No matching projects</strong>' +
+            'Try another category or clear the search box.' +
+          '</div>';
       } else {
         projectsGrid.innerHTML = list.map(cardHTML).join('');
       }
+
       const withOutputs = projectState.all.filter((p) => (p.results || []).length).length;
-      projectsCount.textContent = 'Showing ' + list.length + ' of ' + projectState.all.length + ' projects · ' + withOutputs + ' with result outputs synced from GitHub';
+      projectsCount.textContent = 'Showing ' + list.length + ' of ' + projectState.all.length + ' projects · ' +
+        withOutputs + ' with result outputs synced from GitHub';
+
       observeReveals(projectsGrid);
     }
 
     function setProjectFilter(category, shouldScroll = true) {
       projectState.filter = category || 'all';
-      $$('.filter-btn', filterTabs).forEach((btn) => btn.classList.toggle('active', btn.dataset.filter === projectState.filter));
+      $$('.filter-btn', filterTabs).forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.filter === projectState.filter);
+      });
       renderProjects();
+
       if (shouldScroll) {
         const target = document.getElementById('projects');
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2487,64 +3543,86 @@
     window.setProjectFilter = setProjectFilter;
 
     filterTabs.addEventListener('click', (event) => {
-      const btn = event.target.closest('.filter-btn'); if (!btn) return;
+      const btn = event.target.closest('.filter-btn');
+      if (!btn) return;
       setProjectFilter(btn.dataset.filter, false);
     });
 
     let searchTimer = null;
     projectSearch.addEventListener('input', () => {
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => { projectState.q = projectSearch.value; renderProjects(); }, 160);
+      searchTimer = setTimeout(() => {
+        projectState.q = projectSearch.value;
+        renderProjects();
+      }, 160);
     });
 
-    function setNotice(html) { if (!projectsNotice) return; projectsNotice.hidden = !html; projectsNotice.innerHTML = html || ''; }
+    function setNotice(html) {
+      if (!projectsNotice) return;
+      projectsNotice.hidden = !html;
+      projectsNotice.innerHTML = html || '';
+    }
 
     async function loadProjects() {
       try {
-        const res = await fetchWithTimeout('https://api.github.com/users/' + GITHUB_USER + '/repos?per_page=100&sort=updated', 9000);
+        const res = await fetchWithTimeout(
+          'https://api.github.com/users/' + GITHUB_USER + '/repos?per_page=100&sort=updated',
+          9000
+        );
+
         if (!res.ok) throw new Error('GitHub API responded ' + res.status);
+
         const repos = await res.json();
         if (!Array.isArray(repos)) throw new Error('Unexpected GitHub response');
 
         const publicRepos = repos.filter((repo) => !repo.fork);
         const apiNames = new Set(publicRepos.map((repo) => repo.name));
+
         let items = publicRepos.map(buildItem);
 
         CURATED_ORDER.forEach((name) => {
           if (!apiNames.has(name)) {
             const c = CURATED[name] || {};
-            items.push(buildItem({ name, html_url: 'https://github.com/' + GITHUB_USER + '/' + name, description: c.desc || '', language: c.lang || '', pushed_at: '', default_branch: 'main', homepage: '' }));
+            items.push(buildItem({
+              name: name,
+              html_url: 'https://github.com/' + GITHUB_USER + '/' + name,
+              description: c.desc || '',
+              language: c.lang || '',
+              stargazers_count: 0,
+              pushed_at: '',
+              default_branch: 'main',
+              homepage: ''
+            }));
           }
         });
 
         items.sort((a, b) => {
-          const ai = CURATED_ORDER.indexOf(a.name), bi = CURATED_ORDER.indexOf(b.name);
+          const ai = CURATED_ORDER.indexOf(a.name);
+          const bi = CURATED_ORDER.indexOf(b.name);
           if (ai > -1 && bi > -1) return ai - bi;
           if (ai > -1) return -1;
           if (bi > -1) return 1;
           return new Date(b.updated || 0).getTime() - new Date(a.updated || 0).getTime();
         });
 
-        /* Only process curated 8 + up to 4 extra, sequential 2 at a time */
-        const targets = items.slice(0, CURATED_ORDER.length + 4);
+        const targets = items.slice(0, Math.min(items.length, CURATED_ORDER.length + 8));
 
-        const tasks = targets.map((item) => async () => {
+        await Promise.all(targets.map(async (item) => {
           try {
-            const results = await fetchResultImages(item.name, item.branch);
+            const [results, readmeImg] = await Promise.all([
+              fetchResultImages(item.name, item.branch),
+              attachReadmeImage(item.name, item.branch)
+            ]);
             item.results = results || [];
-          } catch { item.results = []; }
-          try {
-            if (!item.results.length) {
-              const readmeImg = await attachReadmeImage(item.name, item.branch);
-              if (readmeImg) item.readmeImage = readmeImg;
-            }
-          } catch {}
-        });
-
-        await runQueue(tasks, 2);
+            if (readmeImg) item.readmeImage = readmeImg;
+          } catch (err) {
+            item.results = item.results || [];
+          }
+        }));
 
         items.forEach((item) => {
           item.results = item.results || [];
+          /* Prefer results-folder outputs, then README image, then GitHub social preview */
           item.image = item.results[0] || item.readmeImage || item.og;
         });
 
@@ -2558,14 +3636,21 @@
         projectState.error = err;
         projectState.all = fallbackItems();
         projectState.loading = false;
-        setNotice('<strong>Live GitHub sync is temporarily unavailable.</strong> Showing highlighted projects instead — <a href="' + GITHUB_URL + '" target="_blank" rel="noopener">view all repositories on GitHub ↗</a>');
+        setNotice(
+          '<strong>Live GitHub sync is temporarily unavailable.</strong> Showing highlighted projects instead — ' +
+          '<a href="' + GITHUB_URL + '" target="_blank" rel="noopener">view all repositories on GitHub ↗</a>'
+        );
         renderProjects();
       }
     }
 
+    /* Project card interactions: thumbnails, output viewer, media click */
     projectsGrid.addEventListener('click', (event) => {
-      const card = event.target.closest('.bento-card'); if (!card) return;
-      const item = projectState.all.find((p) => p.name === card.dataset.repo); if (!item) return;
+      const card = event.target.closest('.bento-card');
+      if (!card) return;
+
+      const item = projectState.all.find((p) => p.name === card.dataset.repo);
+      if (!item) return;
 
       const thumb = event.target.closest('.result-thumb');
       if (thumb) {
@@ -2574,93 +3659,181 @@
         if (mainImg) {
           const wrap = mainImg.closest('.media-wrap');
           if (wrap) wrap.classList.remove('img-error');
-          mainImg.style.opacity = '1'; mainImg.src = thumb.dataset.thumb;
+          mainImg.style.opacity = '1';
+          mainImg.src = thumb.dataset.thumb;
         }
         $$('.result-thumb', card).forEach((t) => t.classList.toggle('active', t === thumb));
         return;
       }
+
       const openBtn = event.target.closest('[data-open-results]');
-      if (openBtn) { event.stopPropagation(); openLightbox(item, 0); return; }
+      if (openBtn) {
+        event.stopPropagation();
+        openLightbox(item, 0);
+        return;
+      }
+
       const media = event.target.closest('.project-media');
       if (media) {
-        if (item.results && item.results.length) openLightbox(item, 0);
-        else window.open(item.url, '_blank', 'noopener');
+        if (item.results && item.results.length) {
+          openLightbox(item, 0);
+        } else {
+          window.open(item.url, '_blank', 'noopener');
+        }
       }
     });
 
     projectsGrid.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
-      const media = event.target.closest('.project-media'); if (!media) return;
-      event.preventDefault(); media.click();
+      const media = event.target.closest('.project-media');
+      if (!media) return;
+      event.preventDefault();
+      media.click();
     });
 
+    /* Spotlight effect on project cards */
     document.addEventListener('pointermove', (event) => {
-      const card = event.target.closest('.bento-card'); if (!card) return;
+      const card = event.target.closest('.bento-card');
+      if (!card) return;
       const rect = card.getBoundingClientRect();
       card.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
       card.style.setProperty('--my', (event.clientY - rect.top) + 'px');
     }, { passive: true });
 
-    /* ================= LIGHTBOX ================= */
-    const lightbox = $('#lightbox'), lightboxImg = $('#lightboxImg'), lightboxTitle = $('#lightboxTitle');
-    const lightboxCounter = $('#lightboxCounter'), lightboxThumbs = $('#lightboxThumbs');
-    const lightboxPrev = $('#lightboxPrev'), lightboxNext = $('#lightboxNext');
+    /* ============================================================
+       LIGHTBOX — VIEW PROJECT OUTPUTS
+    ============================================================ */
+    const lightbox = $('#lightbox');
+    const lightboxImg = $('#lightboxImg');
+    const lightboxTitle = $('#lightboxTitle');
+    const lightboxCounter = $('#lightboxCounter');
+    const lightboxThumbs = $('#lightboxThumbs');
+    const lightboxPrev = $('#lightboxPrev');
+    const lightboxNext = $('#lightboxNext');
+
     const lbState = { images: [], index: 0, title: '' };
 
     lightboxImg.addEventListener('load', () => { lightboxImg.style.opacity = '1'; });
     lightboxImg.addEventListener('error', () => { lightboxImg.style.opacity = '.25'; });
 
     function openLightbox(item, index = 0) {
-      const imgs = (item.results && item.results.length) ? item.results : [item.image || item.og];
-      lbState.images = imgs; lbState.index = Math.max(0, Math.min(index, imgs.length - 1)); lbState.title = item.title;
-      lightboxTitle.textContent = item.title; renderLightbox();
-      lightbox.hidden = false; document.body.classList.add('lightbox-open');
+      const imgs = (item.results && item.results.length)
+        ? item.results
+        : [item.image || item.og];
+
+      lbState.images = imgs;
+      lbState.index = Math.max(0, Math.min(index, imgs.length - 1));
+      lbState.title = item.title;
+
+      lightboxTitle.textContent = item.title;
+      renderLightbox();
+      lightbox.hidden = false;
+      document.body.classList.add('lightbox-open');
     }
-    function closeLightbox() { lightbox.hidden = true; document.body.classList.remove('lightbox-open'); }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.classList.remove('lightbox-open');
+    }
+
     function renderLightbox() {
       const { images, index } = lbState;
-      lightboxImg.src = images[index]; lightboxImg.alt = lbState.title + ' — output ' + (index + 1);
+      lightboxImg.src = images[index];
+      lightboxImg.alt = lbState.title + ' — output ' + (index + 1);
       lightboxCounter.textContent = 'Output ' + (index + 1) + ' / ' + images.length;
+
       lightboxThumbs.innerHTML = images.map((src, i) =>
         '<button class="result-thumb' + (i === index ? ' active' : '') + '" type="button" data-lb-index="' + i + '" aria-label="View output ' + (i + 1) + '">' +
           '<img src="' + esc(src) + '" alt="Output ' + (i + 1) + '" loading="lazy" referrerpolicy="no-referrer">' +
         '</button>'
       ).join('');
+
       const hideNav = images.length < 2;
       lightboxPrev.style.display = hideNav ? 'none' : '';
       lightboxNext.style.display = hideNav ? 'none' : '';
     }
+
     $('#lightboxClose').addEventListener('click', closeLightbox);
     const lightboxBackdrop = lightbox.querySelector('.lightbox-backdrop');
     if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
-    lightboxPrev.addEventListener('click', () => { if (lbState.images.length < 2) return; lbState.index = (lbState.index - 1 + lbState.images.length) % lbState.images.length; renderLightbox(); });
-    lightboxNext.addEventListener('click', () => { if (lbState.images.length < 2) return; lbState.index = (lbState.index + 1) % lbState.images.length; renderLightbox(); });
-    lightboxThumbs.addEventListener('click', (event) => { const btn = event.target.closest('[data-lb-index]'); if (!btn) return; lbState.index = parseInt(btn.dataset.lbIndex, 10) || 0; renderLightbox(); });
+
+    lightboxPrev.addEventListener('click', () => {
+      if (lbState.images.length < 2) return;
+      lbState.index = (lbState.index - 1 + lbState.images.length) % lbState.images.length;
+      renderLightbox();
+    });
+
+    lightboxNext.addEventListener('click', () => {
+      if (lbState.images.length < 2) return;
+      lbState.index = (lbState.index + 1) % lbState.images.length;
+      renderLightbox();
+    });
+
+    lightboxThumbs.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-lb-index]');
+      if (!btn) return;
+      lbState.index = parseInt(btn.dataset.lbIndex, 10) || 0;
+      renderLightbox();
+    });
 
     loadProjects();
 
-    /* ================= AI CHAT ================= */
-    const CHAT_LINKS = { email: 'mailto:' + EMAIL, whatsapp: WHATSAPP_URL, linkedin: LINKEDIN_URL, github: GITHUB_URL, resume: RESUME_FILE };
-    const chatPanel = $('#chatPanel'), chatFab = $('#chatFab'), chatMessages = $('#chatMessages'), chatChips = $('#chatChips');
-    const chatForm = $('#chatForm'), chatInput = $('#chatInput'), chatCloseBtn = $('#chatCloseBtn');
-    const chatSettingsBtn = $('#chatSettingsBtn'), chatSettings = $('#chatSettings'), settingsCloseBtn = $('#settingsCloseBtn');
-    const aiEnabled = $('#aiEnabled'), aiKey = $('#aiKey'), aiModel = $('#aiModel'), settingsError = $('#settingsError');
-    const aiSaveBtn = $('#aiSaveBtn'), aiClearBtn = $('#aiClearBtn');
+    /* ============================================================
+       AI CHAT — BUILT-IN ASSISTANT (+ optional live AI)
+    ============================================================ */
+    const CHAT_LINKS = {
+      email: 'mailto:' + EMAIL,
+      whatsapp: WHATSAPP_URL,
+      linkedin: LINKEDIN_URL,
+      github: GITHUB_URL,
+      resume: RESUME_FILE
+    };
+
+    const chatPanel = $('#chatPanel');
+    const chatFab = $('#chatFab');
+    const chatMessages = $('#chatMessages');
+    const chatChips = $('#chatChips');
+    const chatForm = $('#chatForm');
+    const chatInput = $('#chatInput');
+    const chatCloseBtn = $('#chatCloseBtn');
+    const chatSettingsBtn = $('#chatSettingsBtn');
+    const chatSettings = $('#chatSettings');
+    const settingsCloseBtn = $('#settingsCloseBtn');
+    const aiEnabled = $('#aiEnabled');
+    const aiKey = $('#aiKey');
+    const aiModel = $('#aiModel');
+    const settingsError = $('#settingsError');
+    const aiSaveBtn = $('#aiSaveBtn');
+    const aiClearBtn = $('#aiClearBtn');
 
     const AI_CONFIG_KEY = 'dhanu_ai_cfg_v1';
     let aiConfig = { enabled: false, key: '', model: 'gpt-4o-mini' };
     try {
       const saved = JSON.parse(sessionStorage.getItem(AI_CONFIG_KEY) || 'null');
-      if (saved && typeof saved === 'object') aiConfig = { enabled: Boolean(saved.enabled), key: String(saved.key || ''), model: String(saved.model || 'gpt-4o-mini') };
-    } catch {}
+      if (saved && typeof saved === 'object') {
+        aiConfig = {
+          enabled: Boolean(saved.enabled),
+          key: String(saved.key || ''),
+          model: String(saved.model || 'gpt-4o-mini')
+        };
+      }
+    } catch (err) {
+      /* ignore */
+    }
 
-    const chatState = { open: false, sending: false, welcomed: false, history: [] };
+    const chatState = {
+      open: false,
+      sending: false,
+      welcomed: false,
+      history: []
+    };
+
     let aiWarned = false;
 
     const SYSTEM_PROMPT =
       'You are "Dhanu AI", the friendly portfolio assistant for Dhanunjaya Rao Thandra (Dhanu). ' +
       'Answer briefly (max 120 words) and accurately using ONLY this profile:\n' +
-      'Name: Dhanunjaya Rao Thandra. MSc Data Science postgraduate, University of Hertfordshire, Luton, UK (Jan 2025 – Jan 2027). ' +
+      'Name: Dhanunjaya Rao Thandra. MSc Data Science postgraduate, University of Hertfordshire, Hatfield, UK (Jan 2025 – Jan 2027). ' +
       'BTech Electronics & Communication, Chalapathi Institute of Technology (JNTUK), 2019–2023, Distinction, CGPA 7.0/10.\n' +
       'Work: Forecasting & Inventory Data Analyst, NephroPlus, India (Jan 2024 – Dec 2024): optimised multi-warehouse stock allocation, demand forecasting with Python/SQL, SAP/Excel automation, 98%+ on-time stock distribution.\n' +
       'Skills: Python (Pandas, NumPy, Matplotlib), SQL (PostgreSQL, MySQL), MATLAB, SAP, Scikit-learn, XGBoost, regression, Random Forest, Gradient Boosting, neural networks, feature engineering, time-series forecasting, cyclical encoding, hyperparameter tuning, statistical testing, RMSE/MAE/R²/MAPE, paired t-tests, Git/GitHub, Jupyter, VS Code, Excel (Pivot Tables, VLOOKUP).\n' +
@@ -2685,8 +3858,13 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip-btn' + (chip.wa ? ' chip-wa' : '');
-      if (chip.wa) btn.innerHTML = WA_SVG + '<span>' + esc(chip.label) + '</span>';
-      else btn.textContent = chip.label;
+
+      if (chip.wa) {
+        btn.innerHTML = WA_SVG + '<span>' + esc(chip.label) + '</span>';
+      } else {
+        btn.textContent = chip.label;
+      }
+
       btn.addEventListener('click', () => handleSend(chip.label, chip.intent));
       chatChips.appendChild(btn);
     });
@@ -2694,7 +3872,10 @@
     const REPLIES = {
       about: () => ({
         text: "I'm **Dhanunjaya Rao Thandra (Dhanu)** — an MSc Data Science postgraduate at the University of Hertfordshire, UK.\nI build machine-learning and forecasting solutions with Python, SQL and XGBoost, and I've also delivered UK Ltd company websites.\nEligible for the UK Graduate Route Visa and ready to contribute from day one.",
-        actions: [{ label: '🚀 View projects', href: '#projects' }, { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }]
+        actions: [
+          { label: '🚀 View projects', href: '#projects' },
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+        ]
       }),
       contact: () => ({
         text: "Here's how to reach Dhanu:\nWhatsApp: **" + WHATSAPP_DISPLAY + "**\n📧 Email: **" + EMAIL + "**\n💼 LinkedIn: **/in/dhanunjayarao-thandra-200864248**\n🐙 GitHub: **Dhanunjaya36**\nThe fastest reply is on WhatsApp — tap below to open a ready-to-send message.",
@@ -2706,60 +3887,98 @@
       }),
       whatsapp: () => ({
         text: "You can message Dhanu directly on WhatsApp: **" + WHATSAPP_DISPLAY + "**.\nTap the button below to open WhatsApp with a ready-to-send message — ideal for job offers, website quotes or data queries.",
-        actions: [{ label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }, { label: '📧 Email instead', href: CHAT_LINKS.email }]
+        actions: [
+          { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: '📧 Email instead', href: CHAT_LINKS.email }
+        ]
       }),
       website: () => ({
         text: "Need a website? Dhanu designs and builds modern, responsive websites for UK businesses.\nHe has delivered multiple **UK Ltd company websites** — including ANDD Ltd, FKVAR Ltd, PKBA Ltd and SAJL Ltd — with clean front-end code deployed via GitHub.\nShare your idea on WhatsApp and he'll get back with a plan and quote.",
-        actions: [{ label: '🌐 See UK websites', href: '#projects', filter: 'web' }, { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }]
+        actions: [
+          { label: '🌐 See UK websites', href: '#projects', filter: 'web' },
+          { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }
+        ]
       }),
       data: () => ({
         text: "Data-related queries? Dhanu covers the full pipeline:\n• Data cleaning & SQL analysis (PostgreSQL, MySQL)\n• Feature engineering & time-series forecasting\n• ML models with Scikit-learn & XGBoost\n• Evaluation, statistical testing & dashboards\nHighlights: AQI forecasting (R² 0.9436) and electricity-demand forecasting.",
-        actions: [{ label: '📊 See data projects', href: '#projects', filter: 'data' }, { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }]
+        actions: [
+          { label: '📊 See data projects', href: '#projects', filter: 'data' },
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+        ]
       }),
       projects: () => ({
         text: "Dhanu's GitHub has **8+ projects** — including an MSc AQI forecasting capstone (XGBoost R² 0.9436), electricity-demand forecasting, generative modelling, semantic segmentation, and UK Ltd company websites.\nScroll to the Projects section for live cards and result images pulled straight from each repo's results folder.",
-        actions: [{ label: '🚀 View all projects', href: '#projects' }, { label: '🐙 GitHub profile', href: CHAT_LINKS.github, external: true }]
+        actions: [
+          { label: '🚀 View all projects', href: '#projects' },
+          { label: '🐙 GitHub profile', href: CHAT_LINKS.github, external: true }
+        ]
       }),
       skills: () => ({
         text: "**Core stack:** Python (Pandas, NumPy, Matplotlib), SQL (PostgreSQL, MySQL), MATLAB, SAP, Scikit-learn, XGBoost, Random Forest, Gradient Boosting, neural networks.\n**Analytics:** feature engineering, time-series forecasting, cyclical encoding, hyperparameter tuning, statistical testing, RMSE/MAE/R²/MAPE.\n**Tools:** Git/GitHub, Jupyter, VS Code, Excel (Pivot Tables, VLOOKUP).",
-        actions: [{ label: '🧠 See skills', href: '#skills' }, { label: '💼 Experience', href: '#experience' }]
+        actions: [
+          { label: '🧠 See skills', href: '#skills' },
+          { label: '💼 Experience', href: '#experience' }
+        ]
       }),
       experience: () => ({
         text: "**Forecasting & Inventory Data Analyst — NephroPlus** (Jan 2024 – Dec 2024, India)\n• Optimised multi-warehouse stock allocation and supply-chain operations\n• Forecast demand with Python & SQL, reducing stockouts\n• Automated inventory tracking with SAP, Excel macros and Python dashboards\n• Achieved **98%+ on-time stock distribution**",
-        actions: [{ label: '📄 Download CV', href: CHAT_LINKS.resume, download: true }, { label: '💼 Experience section', href: '#experience' }]
+        actions: [
+          { label: '📄 Download CV', href: CHAT_LINKS.resume, download: true },
+          { label: '💼 Experience section', href: '#experience' }
+        ]
       }),
       education: () => ({
         text: "🎓 **MSc Data Science** — University of Hertfordshire, UK (Jan 2025 – Jan 2027)\nModules: Machine Learning & Neural Networks, Data Mining, Data Visualisation, Applied Analytics.\n🎓 **BTech Electronics & Communication** — Chalapathi Institute of Technology (JNTUK), 2019–2023, Distinction (CGPA 7.0/10).",
-        actions: [{ label: '🎓 Education section', href: '#education' }]
+        actions: [
+          { label: '🎓 Education section', href: '#education' }
+        ]
       }),
       visa: () => ({
-        text: "Dhanu is eligible for the **UK Graduate Route Visa** — 2 years of unrestricted work rights upon course completion. He is based in Luton, UK and ready to start immediately.",
-        actions: [{ label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }, { label: '📧 Email Dhanu', href: CHAT_LINKS.email }]
+        text: "Dhanu is eligible for the **UK Graduate Route Visa** — 2 years of unrestricted work rights upon course completion. He is based in Hatfield, UK and ready to start immediately.",
+        actions: [
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: '📧 Email Dhanu', href: CHAT_LINKS.email }
+        ]
       }),
       resume: () => ({
         text: "You can download Dhanu's CV here — it covers his MSc, NephroPlus experience, AQI capstone results and technical skills.\nIf you'd like to discuss a role, WhatsApp **" + WHATSAPP_DISPLAY + "** is the quickest way to reach him.",
-        actions: [{ label: '📄 Download CV', href: CHAT_LINKS.resume, download: true }, { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }]
+        actions: [
+          { label: '📄 Download CV', href: CHAT_LINKS.resume, download: true },
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+        ]
       }),
       greet: () => ({
         text: "Hi 👋 I'm **Dhanu AI**, Dhanu's portfolio assistant. Ask me about his skills, projects, experience, website design or how to contact him.",
-        actions: [{ label: '👋 About Dhanu', href: '#about' }, { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }]
+        actions: [
+          { label: '👋 About Dhanu', href: '#about' },
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+        ]
       }),
       thanks: () => ({
         text: "You're welcome! 😊 Anything else you'd like to know about Dhanu, his projects or website design? You can also WhatsApp him on **" + WHATSAPP_DISPLAY + "**.",
-        actions: [{ label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }]
+        actions: [
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+        ]
       }),
       bye: () => ({
         text: "Thanks for stopping by! Feel free to WhatsApp **" + WHATSAPP_DISPLAY + "**, email **" + EMAIL + "** or connect on LinkedIn anytime. 👋",
-        actions: [{ label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }, { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }]
+        actions: [
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
+        ]
       }),
       fallback: () => ({
         text: "I can help with:\n• **About Dhanu** — background & visa\n• **Contact with Dhanu** — WhatsApp " + WHATSAPP_DISPLAY + ", email & LinkedIn\n• **Website design** — UK Ltd sites & quotes\n• **Data queries** — ML, forecasting, SQL\n• **Projects, skills & experience**\nWhich would you like?",
-        actions: [{ label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }, { label: '🌐 Website design', href: '#projects', filter: 'web' }]
+        actions: [
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: '🌐 Website design', href: '#projects', filter: 'web' }
+        ]
       })
     };
 
     function classifyIntent(text) {
       const t = String(text || '').toLowerCase();
+
       if (/(whatsapp|whats app|wa\.me|phone|mobile|number|text me|call me)/.test(t)) return 'whatsapp';
       if (/(contact|email|e-mail|reach|hire|linkedin|connect|message|call)/.test(t)) return 'contact';
       if (/(website|web design|web develop|landing|site|webpage|web page|quote|price|cost)/.test(t)) return 'website';
@@ -2776,146 +3995,317 @@
       if (/(bye|goodbye|see you)/.test(t)) return 'bye';
       return 'fallback';
     }
-    function localAnswer(intent) { return (REPLIES[intent] || REPLIES.fallback)(); }
-    function formatText(text) { return esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>'); }
-    function scrollMessages() { chatMessages.scrollTop = chatMessages.scrollHeight; }
+
+    function localAnswer(intent) {
+      const fn = REPLIES[intent] || REPLIES.fallback;
+      return fn();
+    }
+
+    function formatText(text) {
+      return esc(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function scrollMessages() {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
 
     function addUserMessage(text) {
-      const wrap = document.createElement('div'); wrap.className = 'msg user';
-      const inner = document.createElement('div'); inner.className = 'msg-inner';
-      const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
-      inner.appendChild(bubble); wrap.appendChild(inner); chatMessages.appendChild(wrap); scrollMessages();
+      const wrap = document.createElement('div');
+      wrap.className = 'msg user';
+      const inner = document.createElement('div');
+      inner.className = 'msg-inner';
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+      inner.appendChild(bubble);
+      wrap.appendChild(inner);
+      chatMessages.appendChild(wrap);
+      scrollMessages();
     }
 
     function addBotMessage(text, actions = []) {
-      const wrap = document.createElement('div'); wrap.className = 'msg bot';
-      const inner = document.createElement('div'); inner.className = 'msg-inner';
-      const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.innerHTML = formatText(text);
+      const wrap = document.createElement('div');
+      wrap.className = 'msg bot';
+      const inner = document.createElement('div');
+      inner.className = 'msg-inner';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.innerHTML = formatText(text);
       inner.appendChild(bubble);
+
       if (actions && actions.length) {
-        const actionsWrap = document.createElement('div'); actionsWrap.className = 'msg-actions';
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'msg-actions';
+
         actions.forEach((action) => {
           const link = document.createElement('a');
           link.className = 'msg-action' + (action.wa ? ' wa' : '');
           link.href = action.href;
-          if (action.wa) link.innerHTML = WA_SVG + '<span>' + esc(action.label) + '</span>';
-          else link.textContent = action.label;
-          if (action.external) { link.target = '_blank'; link.rel = 'noopener'; }
+
+          if (action.wa) {
+            link.innerHTML = WA_SVG + '<span>' + esc(action.label) + '</span>';
+          } else {
+            link.textContent = action.label;
+          }
+
+          if (action.external) {
+            link.target = '_blank';
+            link.rel = 'noopener';
+          }
           if (action.download) link.setAttribute('download', '');
           if (action.filter) link.dataset.filter = action.filter;
           actionsWrap.appendChild(link);
         });
+
         inner.appendChild(actionsWrap);
       }
-      wrap.appendChild(inner); chatMessages.appendChild(wrap); scrollMessages();
+
+      wrap.appendChild(inner);
+      chatMessages.appendChild(wrap);
+      scrollMessages();
     }
 
     function showTyping() {
-      const wrap = document.createElement('div'); wrap.className = 'msg bot typing-msg';
-      wrap.innerHTML = '<div class="msg-inner"><div class="bubble typing"><span></span><span></span><span></span></div></div>';
-      chatMessages.appendChild(wrap); scrollMessages(); return wrap;
+      const wrap = document.createElement('div');
+      wrap.className = 'msg bot typing-msg';
+      wrap.innerHTML =
+        '<div class="msg-inner">' +
+          '<div class="bubble typing">' +
+            '<span></span><span></span><span></span>' +
+          '</div>' +
+        '</div>';
+      chatMessages.appendChild(wrap);
+      scrollMessages();
+      return wrap;
     }
 
     async function askLiveAI(userText) {
-      const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+
       try {
-        const messages = [{ role: 'system', content: SYSTEM_PROMPT }, ...chatState.history.slice(-10)];
+        const messages = [
+          { role: 'system', content: SYSTEM_PROMPT },
+          ...chatState.history.slice(-10)
+        ];
+
         const res = await fetch('https://api.openai.com/v1/chat/completions', {
-          method: 'POST', signal: controller.signal,
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + aiConfig.key },
-          body: JSON.stringify({ model: aiConfig.model || 'gpt-4o-mini', messages, temperature: 0.4, max_tokens: 300 })
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + aiConfig.key
+          },
+          body: JSON.stringify({
+            model: aiConfig.model || 'gpt-4o-mini',
+            messages: messages,
+            temperature: 0.4,
+            max_tokens: 300
+          })
         });
-        if (!res.ok) throw new Error('AI HTTP ' + res.status);
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error('AI HTTP ' + res.status + ' ' + errText.slice(0, 140));
+        }
+
         const data = await res.json();
-        const out = data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : '';
+        const out = data && data.choices && data.choices[0] && data.choices[0].message
+          ? data.choices[0].message.content
+          : '';
         return out && out.trim() ? out.trim() : null;
-      } finally { clearTimeout(timer); }
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     async function handleSend(rawText, forcedIntent) {
-      const text = String(rawText || '').trim(); if (!text || chatState.sending) return;
-      chatState.sending = true; addUserMessage(text); chatState.history.push({ role: 'user', content: text }); chatInput.value = '';
-      const typing = showTyping(); let reply = null;
+      const text = String(rawText || '').trim();
+      if (!text || chatState.sending) return;
+
+      chatState.sending = true;
+      addUserMessage(text);
+      chatState.history.push({ role: 'user', content: text });
+      chatInput.value = '';
+
+      const typing = showTyping();
+      let reply = null;
 
       if (aiConfig.enabled && aiConfig.key) {
         try {
           const aiText = await askLiveAI(text);
-          if (aiText) reply = { text: aiText, actions: [
-            { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
-            { label: '📧 Email Dhanu', href: CHAT_LINKS.email },
-            { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
-          ]};
+          if (aiText) {
+            reply = {
+              text: aiText,
+              actions: [
+                { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
+                { label: '📧 Email Dhanu', href: CHAT_LINKS.email },
+                { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
+              ]
+            };
+          }
         } catch (err) {
-          if (!aiWarned) { aiWarned = true; toast('Live AI unavailable — using built-in assistant'); }
+          console.warn('Live AI error:', err);
+          if (!aiWarned) {
+            aiWarned = true;
+            toast('Live AI unavailable — using built-in assistant');
+          }
         }
       }
+
       if (!reply) {
         await delay(600 + Math.random() * 350);
         const intent = forcedIntent || classifyIntent(text);
         reply = localAnswer(intent);
       }
-      typing.remove(); addBotMessage(reply.text, reply.actions || []);
+
+      typing.remove();
+      addBotMessage(reply.text, reply.actions || []);
+
       chatState.history.push({ role: 'assistant', content: reply.text });
-      if (chatState.history.length > 20) chatState.history = chatState.history.slice(-20);
+      if (chatState.history.length > 20) {
+        chatState.history = chatState.history.slice(-20);
+      }
+
       chatState.sending = false;
     }
 
     chatMessages.addEventListener('click', (event) => {
-      const link = event.target.closest('a.msg-action'); if (!link) return;
-      if (link.dataset.filter) setProjectFilter(link.dataset.filter, false);
+      const link = event.target.closest('a.msg-action');
+      if (!link) return;
+
+      if (link.dataset.filter) {
+        setProjectFilter(link.dataset.filter, false);
+      }
+
       const href = link.getAttribute('href') || '';
-      if (href.startsWith('#')) setTimeout(closeChat, 60);
+      if (href.startsWith('#')) {
+        setTimeout(closeChat, 60);
+      }
     });
-    chatForm.addEventListener('submit', (e) => { e.preventDefault(); handleSend(chatInput.value); });
+
+    chatForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      handleSend(chatInput.value);
+    });
 
     function openChat() {
-      chatPanel.classList.add('open'); chatPanel.setAttribute('aria-hidden', 'false'); chatState.open = true;
+      chatPanel.classList.add('open');
+      chatPanel.setAttribute('aria-hidden', 'false');
+      chatState.open = true;
+
       if (!chatState.welcomed) {
         chatState.welcomed = true;
         addBotMessage(
           "Hi 👋 I'm **Dhanu AI** — Dhanu's portfolio assistant.\nAsk me about his skills, projects, experience, or how to contact him. You can also tap a quick option below.",
-          [{ label: '👋 About Dhanu', href: '#about' }, { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }]
+          [
+            { label: '👋 About Dhanu', href: '#about' },
+            { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }
+          ]
         );
       }
+
       setTimeout(() => chatInput.focus(), 280);
     }
-    function closeChat() { chatPanel.classList.remove('open'); chatPanel.setAttribute('aria-hidden', 'true'); chatSettings.hidden = true; chatState.open = false; }
 
-    chatFab.addEventListener('click', () => { if (chatState.open) closeChat(); else openChat(); });
+    function closeChat() {
+      chatPanel.classList.remove('open');
+      chatPanel.setAttribute('aria-hidden', 'true');
+      chatSettings.hidden = true;
+      chatState.open = false;
+    }
+
+    chatFab.addEventListener('click', () => {
+      if (chatState.open) closeChat();
+      else openChat();
+    });
+
     $('#navChatBtn').addEventListener('click', openChat);
     $('#heroChatBtn').addEventListener('click', openChat);
     $('#contactChatBtn').addEventListener('click', openChat);
     chatCloseBtn.addEventListener('click', closeChat);
 
-    function populateSettings() { aiEnabled.checked = Boolean(aiConfig.enabled); aiKey.value = aiConfig.key || ''; aiModel.value = aiConfig.model || 'gpt-4o-mini'; settingsError.textContent = ''; }
-    chatSettingsBtn.addEventListener('click', () => { populateSettings(); chatSettings.hidden = false; });
-    settingsCloseBtn.addEventListener('click', () => { chatSettings.hidden = true; });
+    /* Settings */
+    function populateSettings() {
+      aiEnabled.checked = Boolean(aiConfig.enabled);
+      aiKey.value = aiConfig.key || '';
+      aiModel.value = aiConfig.model || 'gpt-4o-mini';
+      settingsError.textContent = '';
+    }
+
+    chatSettingsBtn.addEventListener('click', () => {
+      populateSettings();
+      chatSettings.hidden = false;
+    });
+
+    settingsCloseBtn.addEventListener('click', () => {
+      chatSettings.hidden = true;
+    });
 
     aiSaveBtn.addEventListener('click', () => {
-      const next = { enabled: Boolean(aiEnabled.checked), key: aiKey.value.trim(), model: aiModel.value.trim() || 'gpt-4o-mini' };
-      if (next.enabled && !next.key) { settingsError.textContent = 'Enter an API key or turn off live AI.'; return; }
-      aiConfig = next;
-      try { sessionStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig)); } catch {}
-      settingsError.textContent = ''; chatSettings.hidden = true;
-      toast(aiConfig.enabled ? 'Live AI enabled for this session' : 'Using built-in assistant');
-    });
-    aiClearBtn.addEventListener('click', () => {
-      aiConfig = { enabled: false, key: '', model: 'gpt-4o-mini' };
-      try { sessionStorage.removeItem(AI_CONFIG_KEY); } catch {}
-      populateSettings(); toast('Live AI settings cleared');
-    });
+      const next = {
+        enabled: Boolean(aiEnabled.checked),
+        key: aiKey.value.trim(),
+        model: aiModel.value.trim() || 'gpt-4o-mini'
+      };
 
-    document.addEventListener('keydown', (event) => {
-      if (!lightbox.hidden) {
-        if (event.key === 'Escape') closeLightbox();
-        else if (event.key === 'ArrowLeft' && lbState.images.length > 1) { lbState.index = (lbState.index - 1 + lbState.images.length) % lbState.images.length; renderLightbox(); }
-        else if (event.key === 'ArrowRight' && lbState.images.length > 1) { lbState.index = (lbState.index + 1) % lbState.images.length; renderLightbox(); }
+      if (next.enabled && !next.key) {
+        settingsError.textContent = 'Enter an API key or turn off live AI.';
         return;
       }
+
+      aiConfig = next;
+      try {
+        sessionStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
+      } catch (err) {
+        /* ignore */
+      }
+
+      settingsError.textContent = '';
+      chatSettings.hidden = true;
+      toast(aiConfig.enabled ? 'Live AI enabled for this session' : 'Using built-in assistant');
+    });
+
+    aiClearBtn.addEventListener('click', () => {
+      aiConfig = { enabled: false, key: '', model: 'gpt-4o-mini' };
+      try {
+        sessionStorage.removeItem(AI_CONFIG_KEY);
+      } catch (err) {
+        /* ignore */
+      }
+      populateSettings();
+      toast('Live AI settings cleared');
+    });
+
+    /* Keyboard: lightbox first, then settings, then chat */
+    document.addEventListener('keydown', (event) => {
+      if (!lightbox.hidden) {
+        if (event.key === 'Escape') {
+          closeLightbox();
+        } else if (event.key === 'ArrowLeft' && lbState.images.length > 1) {
+          lbState.index = (lbState.index - 1 + lbState.images.length) % lbState.images.length;
+          renderLightbox();
+        } else if (event.key === 'ArrowRight' && lbState.images.length > 1) {
+          lbState.index = (lbState.index + 1) % lbState.images.length;
+          renderLightbox();
+        }
+        return;
+      }
+
       if (event.key !== 'Escape') return;
-      if (!chatSettings.hidden) { chatSettings.hidden = true; return; }
+      if (!chatSettings.hidden) {
+        chatSettings.hidden = true;
+        return;
+      }
       if (chatState.open) closeChat();
     });
+
+    /* Console hint for the owner */
+    console.info('%cDhanu portfolio:', 'color:#22d3ee;font-weight:bold;',
+      'Press Shift+P to preview a profile photo locally. For visitors, save your photo as profile.jpg beside index.html.');
   })();
   </script>
 </body>
