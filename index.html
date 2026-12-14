@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhanunjaya Rao Thandra — Data Science & ML Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============ RESET & BASE ============ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-soft: #12121a;
+      --card: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #e8e8f0;
+      --text-muted: #9494a8;
+      --accent: #06b6d4;
+      --accent-2: #7c3aed;
+      --accent-3: #f59e0b;
+      --success: #34d399;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ============ PARTICLE CANVAS ============ */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ============ NAVIGATION ============ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(10, 10, 15, 0.8);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 4rem;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+    }
+
+    .hero-summary {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-image {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .profile-frame {
+      width: 320px;
+      height: 320px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid var(--card-border);
+      position: relative;
+      background: var(--card);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      border: 2px solid transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* ============ SECTIONS ============ */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* ============ BENTO GRID (Projects) ============ */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .bento-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(6, 182, 212, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .bento-card.span-2 {
+      grid-column: span 2;
+    }
+
+    .bento-card.span-2-row {
+      grid-row: span 2;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      background: var(--bg-soft);
+      position: relative;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .bento-card:hover .project-image img {
+      transform: scale(1.05);
+    }
+
+    .project-image .placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(124, 58, 237, 0.1));
+    }
+
+    .project-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      width: fit-content;
+    }
+
+    .project-tag.web {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-3);
+    }
+
+    .project-tag.generative {
+      background: rgba(124, 58, 237, 0.15);
+      color: var(--accent-2);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex: 1;
+      margin-bottom: 0.8rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .project-metrics {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .metric {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .metric strong {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: auto;
+    }
+
+    .project-links a {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* ============ SKILLS ============ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+
+    .skill-category h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-pill {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      font-size: 0.8rem;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent);
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    /* ============ EXPERIENCE & EDUCATION ============ */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.45rem;
+      top: 1.5rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .timeline-item ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .timeline-item li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .timeline-item li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ============ CONTACT ============ */
+    .contact-section {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(124, 58, 237, 0.08));
+      border-radius: 24px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 3rem;
+    }
+
+    .contact-section h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .contact-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      transition: all 0.3s;
+    }
+
+    .contact-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* ============ LOADING & ERROR ============ */
+    .loading-spinner {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--card-border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+    }
+
+    .error-message a {
+      color: var(--accent);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 6rem;
+      }
+
+      .hero-summary {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .profile-frame {
+        width: 220px;
+        height: 220px;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-card.span-2,
+      .bento-card.span-2-row {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-soft);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--card-border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .bento-grid {
+        gap: 1rem;
+      }
+
+      .timeline {
+        padding-left: 1.5rem;
+      }
+
+      .timeline-item::before {
+        left: -1.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="content-wrapper">
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+      <a href="#" class="logo">DRT.</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          UK Graduate Route Visa Ready
+        </div>
+        <h1>
+          <span class="gradient-text">Dhanunjaya Rao Thandra</span>
+        </h1>
+        <p class="hero-subtitle">MSc Data Science · Machine Learning · Forecasting & Analytics</p>
+        <p class="hero-summary">
+          Results-driven MSc Data Science postgraduate at the University of Hertfordshire with strong expertise in Machine Learning, Predictive Modelling, Feature Engineering, and Advanced Statistical Analysis. Proven ability to translate complex data insights into impactful business solutions.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+          <a href="Dhanunjaya_Resume.pdf" class="btn btn-outline" download>Download Resume</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="profile-frame">
+          <!-- Replace 'profile.jpg' with your actual image file -->
+          <img src="profile.jpg" alt="Dhanunjaya Rao Thandra" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:0.9rem;\'>Add profile.jpg</div>'">
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <div class="section-label">Capabilities</div>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Programming & Databases</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Python (Pandas, NumPy, Matplotlib)</span>
+            <span class="skill-pill">SQL (PostgreSQL, MySQL)</span>
+            <span class="skill-pill">MATLAB</span>
+            <span class="skill-pill">SAP</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Machine Learning & AI</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Scikit-learn</span>
+            <span class="skill-pill">XGBoost</span>
+            <span class="skill-pill">Linear/Ridge/Lasso</span>
+            <span class="skill-pill">Random Forest</span>
+            <span class="skill-pill">Gradient Boosting</span>
+            <span class="skill-pill">Neural Networks</span>
+            <span class="skill-pill">GANs</span>
+            <span class="skill-pill">DeepLabV3</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Data Engineering & Analytics</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Feature Engineering</span>
+            <span class="skill-pill">Time-Series Forecasting</span>
+            <span class="skill-pill">Cyclical Encoding</span>
+            <span class="skill-pill">Hyperparameter Tuning</span>
+            <span class="skill-pill">Statistical Testing</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Model Evaluation & Tools</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">RMSE, MAE, R², MAPE</span>
+            <span class="skill-pill">Paired t-tests</span>
+            <span class="skill-pill">Git / GitHub</span>
+            <span class="skill-pill">Jupyter Notebook</span>
+            <span class="skill-pill">VS Code</span>
+            <span class="skill-pill">Excel (Pivot, VLOOKUP)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (Dynamic GitHub) -->
+    <section id="projects">
+      <div class="section-header">
+        <div class="section-label">Live from GitHub</div>
+        <h2 class="section-title">Featured Projects</h2>
+      </div>
+      <div class="bento-grid" id="projectsGrid">
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Fetching live projects from GitHub…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <div class="section-label">Career</div>
+        <h2 class="section-title">Professional Experience</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Jan 2024 – Dec 2024</div>
+          <div class="timeline-title">Forecasting & Inventory Data Analyst</div>
+          <div class="timeline-org">NephroPlus · Forecasting Analysis Team · India</div>
+          <ul>
+            <li>Collaborated with a cross-functional analytics team to optimise multi-warehouse stock allocation and supply chain operations across regional distribution hubs.</li>
+            <li>Analysed historical stock replenishment queries and demand patterns using Python and SQL to forecast inventory requirements, reducing stockouts and improving order fulfilment.</li>
+            <li>Leveraged SAP, Excel (VLOOKUP, Pivot Tables, Macros), and custom Python scripts to automate daily inventory tracking and generate actionable forecasting dashboards for management.</li>
+            <li>Streamlined pre-order replenishment workflows, ensuring 98%+ on-time stock distribution and enhanced supply chain visibility.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-header">
+        <div class="section-label">Academic</div>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Jan 2025 – Jan 2027</div>
+          <div class="timeline-title">Master of Science (MSc) in Data Science</div>
+          <div class="timeline-org">University of Hertfordshire · Hatfield, UK</div>
+          <ul>
+            <li>Relevant Modules: Machine Learning & Neural Networks, Data Mining & Discovery, Data Handling Visualisation, Applied Data Analytics.</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2019 – 2023</div>
+          <div class="timeline-title">Bachelor of Technology (BTech) in Electronics & Communication</div>
+          <div class="timeline-org">Chalapathi Institute of Technology (JNTUK) · India</div>
+          <ul>
+            <li>Graduated with Distinction (CGPA: 7.0/10.0).</li>
+            <li>Focus Areas: Signal Processing, Computational Mathematics, and Data Communication.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-section">
+        <h2>Let's Connect</h2>
+        <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">
+          I'm actively seeking data science and analytics opportunities in the UK. Feel free to reach out.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:anandhidiya@gmail.com">✉️ anandhidiya@gmail.com</a>
+          <a href="https://github.com/Dhanunjaya36" target="_blank" rel="noopener">🐙 GitHub</a>
+          <a href="https://www.linkedin.com/in/dhanunjaya-rao-thandra" target="_blank" rel="noopener">💼 LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Dhanunjaya Rao Thandra · Built with ❤️ and live GitHub data</p>
+    </footer>
+  </div>
+
+  <script>
+    /* ============ PARTICLE NETWORK BACKGROUND ============ */
+    (function initParticles() {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      const PARTICLE_COUNT = 60;
+      const CONNECTION_DISTANCE = 150;
+      const MOUSE_RADIUS = 150;
+
+      let mouse = { x: null, y: null };
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.5;
+          this.vy = (Math.random() - 0.5) * 0.5;
+          this.radius = Math.random() * 2 + 1;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+
+          // Mouse interaction
+          if (mouse.x !== null) {
+            const dx = this.x - mouse.x;
+            const dy = this.y - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < MOUSE_RADIUS) {
+              const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
+              this.x += (dx / dist) * force * 2;
+              this.y += (dy / dist) * force * 2;
+            }
+          }
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(6, 182, 212, 0.6)';
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(new Particle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+
+        // Draw connections
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < CONNECTION_DISTANCE) {
+              const opacity = 1 - dist / CONNECTION_DISTANCE;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(124, 58, 237, ${opacity * 0.3})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+
+    /* ============ MOBILE NAV TOGGLE ============ */
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav-links a').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    /* ============ GITHUB PROJECTS FETCHER ============ */
+    (async function fetchGitHubProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const GITHUB_USER = 'Dhanunjaya36';
+
+      // Curated list of repos with custom tags & metrics from your resume
+      const CURATED = [
+        {
+          repo: 'aqi-forecasting-project',
+          tag: 'MSc Capstone',
+          tagClass: '',
+          metrics: [
+            { label: 'R²', value: '0.9436' },
+            { label: 'RMSE', value: '0.3109' },
+            { label: 'MAPE', value: '14.89%' },
+          ],
+          resultNote: 'XGBoost outperformed baselines by 7.6% after tuning. Paired t-tests confirmed significance (p < 0.001).',
+        },
+        {
+          repo: 'lectricity-demand-forecasting',
+          tag: 'Time-Series',
+          tagClass: '',
+          metrics: [
+            { label: 'Domain', value: 'Energy' },
+            { label: 'Models', value: 'SARIMAX, Neural' },
+          ],
+          resultNote: 'Reproducible pipeline for German electricity demand with covariate analysis.',
+        },
+        {
+          repo: 'generative-modelling-assignment',
+          tag: 'Generative AI',
+          tagClass: 'generative',
+          metrics: [
+            { label: 'Models', value: 'GANs, DCGAN' },
+            { label: 'Domains', value: 'Medical, Cyber, Art' },
+          ],
+          resultNote: 'Implemented GANs across 4 domains including OCTMNIST and CICIDS.',
+        },
+        {
+          repo: 'Semantic-Segmentation',
+          tag: 'Computer Vision',
+          tagClass: '',
+          metrics: [
+            { label: 'Model', value: 'DeepLabV3-ResNet50' },
+            { label: 'Classes', value: '5-class' },
+          ],
+          resultNote: 'Mitigated class imbalance with weighted loss and oversampling.',
+        },
+        {
+          repo: 'ANDD-LTD',
+          tag: 'UK Web',
+          tagClass: 'web',
+          metrics: [
+            { label: 'Type', value: 'Business Website' },
+            { label: 'Sector', value: 'Construction' },
+          ],
+          resultNote: 'Official website for ANDD Construction & Logistics (Edinburgh).',
+        },
+        {
+          repo: 'FKVAR-LTD',
+          tag: 'UK Web',
+          tagClass: 'web',
+          metrics: [
+            { label: 'Type', value: 'Commercial Web App' },
+            { label: 'Sector', value: 'Construction' },
+          ],
+          resultNote: 'Single-page commercial construction web app for FKVAR LTD (Scotland).',
+        },
+        {
+          repo: 'PKBA-LTD',
+          tag: 'UK Web',
+          tagClass: 'web',
+          metrics: [
+            { label: 'Type', value: 'Business Website' },
+          ],
+          resultNote: 'Official website repository for PKBA LTD.',
+        },
+        {
+          repo: 'SAJL-LTD',
+          tag: 'UK Web',
+          tagClass: 'web',
+          metrics: [
+            { label: 'Type', value: 'Business Website' },
+            { label: 'Sector', value: 'Civil Engineering' },
+          ],
+          resultNote: 'Official website for SAJL LTD – Construction, civil engineering & property development.',
+        },
+      ];
+
+      try {
+        // Fetch repo metadata for all curated repos in parallel
+        const repoResponses = await Promise.all(
+          CURATED.map((item) =>
+            fetch(`https://api.github.com/repos/${GITHUB_USER}/${item.repo}`)
+              .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Repo ${item.repo} not found`))))
+              .catch(() => null)
+          )
+        );
+
+        // Fetch READMEs for image extraction
+        const readmeResponses = await Promise.all(
+          CURATED.map((item) =>
+            fetch(`https://api.github.com/repos/${GITHUB_USER}/${item.repo}/readme`)
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null)
+          )
+        );
+
+        // Build cards
+        let html = '';
+
+        CURATED.forEach((item, index) => {
+          const repo = repoResponses[index];
+          const readme = readmeResponses[index];
+
+          if (!repo) {
+            // Fallback if repo fetch fails
+            html += `
+              <div class="bento-card">
+                <div class="project-image">
+                  <div class="placeholder">${item.repo}</div>
+                </div>
+                <span class="project-tag ${item.tagClass}">${item.tag}</span>
+                <h3 class="project-title">${item.repo}</h3>
+                <p class="project-desc">${item.resultNote || 'Project details available on GitHub.'}</p>
+                <div class="project-links">
+                  <a href="https://github.com/${GITHUB_USER}/${item.repo}" target="_blank" rel="noopener">View on GitHub →</a>
+                </div>
+              </div>
+            `;
+            return;
+          }
+
+          // Extract first image from README if available
+          let imageUrl = '';
+          if (readme && readme.content) {
+            const decoded = atob(readme.content);
+            const imgMatch = decoded.match(/!\[.*?\]\((.*?)\)/);
+            if (imgMatch && imgMatch[1]) {
+              let src = imgMatch[1];
+              // Convert relative paths to raw GitHub URLs
+              if (!src.startsWith('http')) {
+                src = `https://raw.githubusercontent.com/${GITHUB_USER}/${item.repo}/main/${src.replace(/^\.\//, '')}`;
+              }
+              imageUrl = src;
+            }
+          }
+
+          // Fallback: try to find an image in results/plots (for AQI etc.)
+          if (!imageUrl && item.repo === 'aqi-forecasting-project') {
+            imageUrl = `https://raw.githubusercontent.com/${GITHUB_USER}/aqi-forecasting-project/main/results/plots/actual_vs_predicted.png`;
+          }
+          if (!imageUrl && item.repo === 'lectricity-demand-forecasting') {
+            imageUrl = `https://raw.githubusercontent.com/${GITHUB_USER}/lectricity-demand-forecasting/main/outputs/figures/forecast_plot.png`;
+          }
+
+          const isWide = item.repo === 'aqi-forecasting-project' || item.repo === 'lectricity-demand-forecasting';
+          const cardClass = isWide ? 'bento-card span-2' : 'bento-card';
+
+          // Build metrics HTML
+          let metricsHtml = '';
+          if (item.metrics) {
+            metricsHtml = item.metrics
+              .map(
+                (m) =>
+                  `<div class="metric"><strong>${m.value}</strong> ${m.label}</div>`
+              )
+              .join('');
+          }
+
+          html += `
+            <div class="${cardClass}">
+              <div class="project-image">
+                ${
+                  imageUrl
+                    ? `<img src="${imageUrl}" alt="${repo.name}" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'placeholder\\'>Preview unavailable</div>'">`
+                    : `<div class="placeholder">No preview image</div>`
+                }
+              </div>
+              <span class="project-tag ${item.tagClass}">${item.tag}</span>
+              <h3 class="project-title">${repo.name.replace(/-/g, ' ')}</h3>
+              <p class="project-desc">${repo.description || item.resultNote || 'No description available.'}</p>
+              ${metricsHtml ? `<div class="project-metrics">${metricsHtml}</div>` : ''}
+              ${item.resultNote ? `<p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.8rem;">${item.resultNote}</p>` : ''}
+              <div class="project-links">
+                <a href="${repo.html_url}" target="_blank" rel="noopener">View on GitHub →</a>
+                ${repo.homepage ? `<a href="${repo.homepage}" target="_blank" rel="noopener">Live Demo ↗</a>` : ''}
+              </div>
+            </div>
+          `;
+        });
+
+        grid.innerHTML = html;
+      } catch (err) {
+        console.error('GitHub fetch error:', err);
+        grid.innerHTML = `
+          <div class="error-message">
+            <p>Could not load live GitHub projects right now.</p>
+            <p>Please visit my <a href="https://github.com/${GITHUB_USER}" target="_blank" rel="noopener">GitHub profile</a> to see all repositories.</p>
+          </div>
+        `;
+      }
+    })();
+  </script>
+</body>
+</html>
