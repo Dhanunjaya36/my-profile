@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dhanunjaya Rao Thandra — Data Science, ML & Web Portfolio</title>
-<meta name="description" content="Portfolio of Dhanunjaya Rao Thandra — MSc Data Science postgraduate at the University of Hertfordshire. Machine learning, forecasting, data analytics and UK website design.">
+<meta name="description" content="Portfolio of Dhanunjaya Rao Thandra (Dhanu) — MSc Data Science postgraduate at the University of Hertfordshire. Machine learning, forecasting, data analytics and UK website design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -207,7 +207,7 @@
     text-decoration: none;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.12rem;
+    font-size: 1.22rem;
     letter-spacing: -.02em;
     color: var(--text);
   }
@@ -218,7 +218,7 @@
     border-radius: 11px;
     display: grid;
     place-items: center;
-    font-size: .82rem;
+    font-size: .95rem;
     color: #fff;
     background: linear-gradient(135deg, #0891b2, #7c3aed);
     box-shadow: 0 8px 20px rgba(124,58,237,.3);
@@ -299,6 +299,14 @@
   }
 
   .btn-primary:hover { box-shadow: 0 16px 36px rgba(124,58,237,.36); }
+
+  .btn-whatsapp {
+    color: #03200f;
+    background: linear-gradient(135deg, #34d399, #25d366);
+    box-shadow: 0 12px 28px rgba(37,211,102,.28);
+  }
+
+  .btn-whatsapp:hover { box-shadow: 0 16px 36px rgba(37,211,102,.4); }
 
   .btn-outline {
     color: var(--text);
@@ -403,7 +411,7 @@
   .hero-mini {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
+    gap: 1rem 1.25rem;
     color: var(--muted);
     font-size: .8rem;
   }
@@ -886,14 +894,99 @@
   .bento-card.featured { grid-column: span 2; }
 
   .project-media {
+    position: relative;
     display: block;
     height: 200px;
-    text-decoration: none;
+    cursor: pointer;
+    outline: none;
   }
+
+  .project-media:focus-visible { box-shadow: inset 0 0 0 2px rgba(34,211,238,.65); }
 
   .bento-card.featured .project-media { height: 235px; }
 
   .project-media .fallback-art { font-size: 2.6rem; }
+
+  /* Result images strip */
+  .result-badge {
+    position: absolute;
+    z-index: 4;
+    top: .65rem;
+    right: .65rem;
+    padding: .28rem .6rem;
+    border-radius: 999px;
+    background: rgba(7,7,11,.8);
+    border: 1px solid rgba(34,211,238,.45);
+    color: #a5f3fc;
+    font-size: .68rem;
+    font-weight: 800;
+    backdrop-filter: blur(8px);
+  }
+
+  .results-open {
+    position: absolute;
+    z-index: 4;
+    right: .65rem;
+    bottom: .65rem;
+    padding: .4rem .7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(7,7,11,.78);
+    color: #fff;
+    font: inherit;
+    font-size: .7rem;
+    font-weight: 800;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+
+  .results-open:hover {
+    background: rgba(8,145,178,.6);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .project-results {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: .4rem;
+    padding: .6rem .85rem .1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .project-results::-webkit-scrollbar { display: none; }
+
+  .result-thumb {
+    flex: none;
+    width: 54px;
+    height: 40px;
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #0c0c15;
+    opacity: .62;
+    transition: opacity .2s, border-color .2s, transform .2s;
+  }
+
+  .result-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .result-thumb:hover { opacity: 1; transform: translateY(-1px); }
+
+  .result-thumb.active {
+    opacity: 1;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(34,211,238,.35);
+  }
 
   .project-body {
     position: relative;
@@ -901,7 +994,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1.15rem 1.2rem 1.25rem;
+    padding: 1.05rem 1.2rem 1.25rem;
   }
 
   .project-meta {
@@ -1042,6 +1135,128 @@
   }
 
   .empty-state strong { color: var(--text); display: block; margin-bottom: .35rem; }
+
+  /* ============================================================
+     LIGHTBOX (project outputs)
+  ============================================================ */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+  }
+
+  .lightbox[hidden] { display: none; }
+
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3,3,7,.86);
+    backdrop-filter: blur(10px);
+  }
+
+  .lightbox-inner {
+    position: relative;
+    z-index: 2;
+    width: min(980px, 100%);
+    max-height: calc(100vh - 2.4rem);
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    border: 1px solid var(--border-strong);
+    background: #0b0b14;
+    box-shadow: 0 34px 90px rgba(0,0,0,.7);
+    overflow: hidden;
+  }
+
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .7rem .9rem;
+    border-bottom: 1px solid var(--border);
+    background: #0d0d18;
+  }
+
+  .lightbox-bar strong {
+    font-family: var(--font-display);
+    font-size: .92rem;
+    letter-spacing: -.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lightbox-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #06060b;
+    min-height: 220px;
+  }
+
+  #lightboxImg {
+    max-width: 100%;
+    max-height: min(66vh, 640px);
+    object-fit: contain;
+    display: block;
+    transition: opacity .25s;
+  }
+
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: rgba(7,7,11,.72);
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background .2s, border-color .2s;
+  }
+
+  .lightbox-nav:hover { background: rgba(8,145,178,.6); border-color: var(--accent); }
+  .lightbox-nav.prev { left: .7rem; }
+  .lightbox-nav.next { right: .7rem; }
+
+  .lightbox-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .6rem .9rem;
+    border-top: 1px solid var(--border);
+    background: #0d0d18;
+  }
+
+  #lightboxCounter {
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .lightbox-thumbs {
+    display: flex;
+    gap: .4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lightbox-thumbs::-webkit-scrollbar { display: none; }
+  .lightbox-thumbs .result-thumb { width: 58px; height: 42px; }
+
+  body.lightbox-open { overflow: hidden; }
 
   /* ============================================================
      TIMELINE
@@ -1487,6 +1702,18 @@
     color: #fff;
   }
 
+  .msg-action.wa {
+    border-color: rgba(37,211,102,.4);
+    background: rgba(37,211,102,.1);
+    color: #a7f3d0;
+  }
+
+  .msg-action.wa:hover {
+    background: rgba(37,211,102,.2);
+    border-color: rgba(37,211,102,.75);
+    color: #fff;
+  }
+
   .typing .bubble {
     display: inline-flex;
     align-items: center;
@@ -1777,6 +2004,8 @@
     }
 
     #backTop { left: 14px; bottom: 14px; }
+
+    .lightbox { padding: .6rem; }
   }
 
   @media (max-width: 560px) {
@@ -1821,9 +2050,9 @@
   <div class="content">
     <!-- ================= NAVBAR ================= -->
     <nav class="navbar" id="navbar">
-      <a href="#about" class="logo" aria-label="Dhanunjaya Rao Thandra home">
-        <span class="logo-mark">DRT</span>
-        <span>Dhanunjaya<span class="gradient-text">.</span></span>
+      <a href="#about" class="logo" aria-label="Dhanu home">
+        <span class="logo-mark">D</span>
+        <span>Dhanu<span class="gradient-text">.</span></span>
       </a>
 
       <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -1870,6 +2099,7 @@
 
           <div class="hero-mini">
             <span>📍 <strong>Hatfield, UK</strong></span>
+            <span>📱 <strong>+44 7553 399929</strong></span>
             <span>🐙 <strong>github.com/Dhanunjaya36</strong></span>
             <span>💼 <strong>LinkedIn</strong></span>
           </div>
@@ -2132,9 +2362,9 @@
         <div class="container">
           <div class="section-head reveal">
             <div class="section-label">Live from GitHub</div>
-            <h2 class="section-title">Featured Projects</h2>
+            <h2 class="section-title">Featured Projects & Outputs</h2>
             <p class="section-sub">
-              Pulled live from <a href="https://github.com/Dhanunjaya36" target="_blank" rel="noopener">github.com/Dhanunjaya36</a> — data science, forecasting, generative AI, computer vision and UK Ltd company websites.
+              Pulled live from <a href="https://github.com/Dhanunjaya36" target="_blank" rel="noopener">github.com/Dhanunjaya36</a> — including result images from each repository's <code>results</code> folder. Click any output image to view it larger.
             </p>
           </div>
 
@@ -2153,7 +2383,7 @@
             </label>
           </div>
 
-          <div class="projects-count" id="projectsCount">Fetching live repositories from GitHub…</div>
+          <div class="projects-count" id="projectsCount">Fetching live repositories and result outputs from GitHub…</div>
           <div class="projects-notice" id="projectsNotice" hidden></div>
 
           <div class="bento-grid" id="projectsGrid">
@@ -2252,6 +2482,7 @@
 
             <div class="contact-actions">
               <a class="btn btn-primary" href="mailto:anandhidiya@gmail.com">📧 Email Dhanu</a>
+              <a class="btn btn-whatsapp" href="https://wa.me/447553399929?text=Hi%20Dhanu%2C%20I%20found%20your%20portfolio%20website%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">📱 WhatsApp +44 7553 399929</a>
               <a class="btn btn-outline" href="https://www.linkedin.com/in/dhanunjayarao-thandra-200864248" target="_blank" rel="noopener">💼 LinkedIn</a>
               <a class="btn btn-outline" href="https://github.com/Dhanunjaya36" target="_blank" rel="noopener">🐙 GitHub</a>
               <button class="btn btn-glow" id="contactChatBtn" type="button">💬 Chat with Dhanu AI</button>
@@ -2260,6 +2491,7 @@
             <div class="contact-meta">
               <span>📍 Hatfield, UK</span>
               <span>🛂 UK Graduate Route Visa ready</span>
+              <span>📱 <a href="https://wa.me/447553399929" target="_blank" rel="noopener">+44 7553 399929</a></span>
               <span>📄 <a href="Dhanunjaya.pdf" download>Download CV</a></span>
             </div>
           </div>
@@ -2270,9 +2502,29 @@
     <footer>
       <div class="container">
         <p>© <span id="year">2026</span> <strong>Dhanunjaya Rao Thandra</strong> · Data Science · ML · Forecasting · UK Web Design</p>
-        <p style="margin-top:.35rem;">Built as a single-file portfolio with live GitHub project sync and an AI portfolio assistant.</p>
+        <p style="margin-top:.35rem;">Built as a single-file portfolio with live GitHub project results and an AI portfolio assistant.</p>
       </div>
     </footer>
+  </div>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Project outputs viewer">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <strong id="lightboxTitle">Project outputs</strong>
+        <button class="icon-btn" id="lightboxClose" type="button" aria-label="Close outputs viewer" title="Close">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Previous output">‹</button>
+        <img id="lightboxImg" src="" alt="">
+        <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Next output">›</button>
+      </div>
+      <div class="lightbox-foot">
+        <span id="lightboxCounter">1 / 1</span>
+        <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+      </div>
+    </div>
   </div>
 
   <!-- ================= BACK TO TOP / TOAST ================= -->
@@ -2380,6 +2632,11 @@
     const GITHUB_URL = 'https://github.com/Dhanunjaya36';
     const EMAIL = 'anandhidiya@gmail.com';
     const RESUME_FILE = 'Dhanunjaya.pdf';
+
+    const WHATSAPP_DISPLAY = '+44 7553 399929';
+    const WHATSAPP_NUMBER = '447553399929';
+    const WHATSAPP_URL = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' +
+      encodeURIComponent("Hi Dhanu, I found your portfolio website and would like to connect.");
 
     $('#year').textContent = String(new Date().getFullYear());
 
@@ -2636,7 +2893,6 @@
     function checkInitialProfile() {
       profileImgs().forEach((img) => {
         if (img.complete && img.naturalWidth === 0) {
-          /* already failed before script attached */
           const wrap = img.closest('.media-wrap');
           if (wrap) wrap.classList.add('img-error');
           img.style.opacity = '0';
@@ -2786,7 +3042,7 @@
     })();
 
     /* ============================================================
-       PROJECTS — LIVE GITHUB SYNC
+       PROJECTS — LIVE GITHUB SYNC + RESULTS FOLDER OUTPUTS
     ============================================================ */
     const CURATED_ORDER = [
       'aqi-forecasting-project',
@@ -2929,6 +3185,8 @@
         updated: repo.pushed_at || repo.updated_at || '',
         branch: repo.default_branch || 'main',
         og: 'https://opengraph.githubassets.com/1/' + GITHUB_USER + '/' + repo.name,
+        results: [],
+        readmeImage: null,
         image: null,
         featured: repo.name === 'aqi-forecasting-project'
       };
@@ -2951,7 +3209,9 @@
           updated: '',
           branch: 'main',
           og: 'https://opengraph.githubassets.com/1/' + GITHUB_USER + '/' + name,
-          image: null,
+          results: [],
+          readmeImage: null,
+          image: 'https://opengraph.githubassets.com/1/' + GITHUB_USER + '/' + name,
           featured: name === 'aqi-forecasting-project'
         };
       });
@@ -2964,6 +3224,63 @@
         return await fetch(url, { signal: controller.signal });
       } finally {
         clearTimeout(timer);
+      }
+    }
+
+    function rawFileUrl(repoName, branch, path) {
+      const encodedPath = String(path).split('/').map(encodeURIComponent).join('/');
+      return 'https://raw.githubusercontent.com/' + GITHUB_USER + '/' + repoName + '/' +
+        encodeURIComponent(branch || 'main') + '/' + encodedPath;
+    }
+
+    /* Find output images inside the repository's results folder (and similar) */
+    const IMG_EXT_RE = /\.(png|jpe?g|webp|gif)$/i;
+    const BAD_IMG_PATH_RE = /(node_modules|\.github\/|vendor\/|dist\/|build\/|favicon|logo|banner|badge|icon-|sprite)/i;
+
+    async function fetchResultImages(repoName, branch) {
+      const b = branch || 'main';
+      const url = 'https://api.github.com/repos/' + GITHUB_USER + '/' + repoName +
+        '/git/trees/' + encodeURIComponent(b) + '?recursive=1';
+
+      try {
+        const res = await fetchWithTimeout(url, 8000);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const tree = Array.isArray(data.tree) ? data.tree : [];
+
+        const images = tree
+          .filter((node) => node.type === 'blob' && IMG_EXT_RE.test(node.path) && !BAD_IMG_PATH_RE.test(node.path))
+          .map((node) => node.path);
+
+        if (!images.length) return [];
+
+        const scored = images.map((path) => {
+          const low = path.toLowerCase();
+          let score = 0;
+
+          /* Highest priority: anything inside a results folder */
+          if (/(^|\/)results?\//.test(low)) score += 100;
+          if (/(^|\/)outputs?\//.test(low)) score += 70;
+          if (/(^|\/)(plots?|figures?|charts?|graphs?|visuals?|images?)\//.test(low)) score += 40;
+
+          /* Result-like filenames */
+          if (/(forecast|prediction|predicted|actual|confusion|roc|auc|residual|importance|metric|comparison|accuracy|loss|training|eda|correlation|heatmap|trend|distribution)/.test(low)) score += 25;
+          if (/screenshot/.test(low)) score += 10;
+
+          /* Avoid README / docs illustrations */
+          if (/(^|\/)readme/.test(low) || /docs?\//.test(low)) score -= 80;
+
+          /* Prefer shallower paths slightly */
+          score -= Math.min(path.split('/').length, 8);
+
+          return { path, score };
+        });
+
+        scored.sort((a, b2) => b2.score - a.score || a.path.localeCompare(b2.path));
+
+        return scored.slice(0, 8).map((entry) => rawFileUrl(repoName, b, entry.path));
+      } catch (err) {
+        return [];
       }
     }
 
@@ -3004,7 +3321,7 @@
           if (/^https?:\/\//i.test(src)) return src;
 
           const cleanPath = src.replace(/^\.?\//, '');
-          return 'https://raw.githubusercontent.com/' + GITHUB_USER + '/' + item.name + '/' + b + '/' + encodeURI(cleanPath);
+          return rawFileUrl(item.name, b, cleanPath);
         } catch (err) {
           /* try next */
         }
@@ -3013,7 +3330,11 @@
     }
 
     function cardHTML(item) {
-      const imgSrc = item.image || item.og;
+      const results = item.results || [];
+      const mainSrc = item.image || item.og;
+      const thumbs = results.slice(0, 4);
+      const hasResults = results.length > 0;
+
       const metrics = (item.metrics && item.metrics.length)
         ? '<div class="project-metrics">' + item.metrics.map((m) =>
             '<span><strong>' + esc(m[0]) + '</strong> ' + esc(m[1]) + '</span>'
@@ -3021,11 +3342,20 @@
         : '';
 
       return (
-        '<article class="bento-card reveal' + (item.featured ? ' featured' : '') + '" data-cat="' + esc(item.cat) + '">' +
-          '<a class="project-media media-wrap" href="' + esc(item.url) + '" target="_blank" rel="noopener" aria-label="' + esc(item.title) + ' on GitHub">' +
-            '<img src="' + esc(imgSrc) + '" alt="' + esc(item.title) + ' preview" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)" onload="imgOk(this)">' +
+        '<article class="bento-card reveal' + (item.featured ? ' featured' : '') + '" data-cat="' + esc(item.cat) + '" data-repo="' + esc(item.name) + '">' +
+          '<div class="project-media media-wrap" role="button" tabindex="0" aria-label="' + esc(item.title) + ' — view outputs" data-media="' + esc(item.name) + '">' +
+            '<img class="project-main-img" src="' + esc(mainSrc) + '" alt="' + esc(item.title) + ' output" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)" onload="imgOk(this)">' +
             '<div class="fallback-art fb-' + esc(item.cat) + '"><span>' + iconFor(item.cat) + '</span></div>' +
-          '</a>' +
+            (results.length > 1 ? '<span class="result-badge">📊 ' + results.length + ' outputs</span>' : '') +
+            (hasResults ? '<button class="results-open" type="button" data-open-results="' + esc(item.name) + '">🔍 View outputs</button>' : '') +
+          '</div>' +
+          (thumbs.length > 1
+            ? '<div class="project-results">' + thumbs.map((src, i) =>
+                '<button class="result-thumb' + (i === 0 ? ' active' : '') + '" type="button" data-thumb="' + esc(src) + '" aria-label="Show output ' + (i + 1) + '">' +
+                  '<img src="' + esc(src) + '" alt="Result output ' + (i + 1) + '" loading="lazy" referrerpolicy="no-referrer">' +
+                '</button>'
+              ).join('') + '</div>'
+            : '') +
           '<div class="project-body">' +
             '<div class="project-meta">' +
               '<span class="tag tag-' + esc(item.cat) + '">' + esc(item.tag) + '</span>' +
@@ -3037,6 +3367,7 @@
             (item.note ? '<p class="project-note">' + esc(item.note) + '</p>' : '') +
             '<div class="project-links">' +
               '<a href="' + esc(item.url) + '" target="_blank" rel="noopener">View code ↗</a>' +
+              (hasResults ? '<a href="' + esc(item.url) + '" target="_blank" rel="noopener">Results folder ↗</a>' : '') +
               (item.homepage ? '<a href="' + esc(item.homepage) + '" target="_blank" rel="noopener">Live site ↗</a>' : '') +
             '</div>' +
           '</div>' +
@@ -3085,7 +3416,9 @@
         projectsGrid.innerHTML = list.map(cardHTML).join('');
       }
 
-      projectsCount.textContent = 'Showing ' + list.length + ' of ' + projectState.all.length + ' projects · synced live from GitHub';
+      const withOutputs = projectState.all.filter((p) => (p.results || []).length).length;
+      projectsCount.textContent = 'Showing ' + list.length + ' of ' + projectState.all.length + ' projects · ' +
+        withOutputs + ' with result outputs synced from GitHub';
 
       observeReveals(projectsGrid);
     }
@@ -3171,15 +3504,21 @@
 
         await Promise.all(targets.map(async (item) => {
           try {
-            const img = await attachReadmeImage(item.name, item.branch);
-            if (img) item.image = img;
+            const [results, readmeImg] = await Promise.all([
+              fetchResultImages(item.name, item.branch),
+              attachReadmeImage(item.name, item.branch)
+            ]);
+            item.results = results || [];
+            if (readmeImg) item.readmeImage = readmeImg;
           } catch (err) {
-            /* ignore */
+            item.results = item.results || [];
           }
         }));
 
         items.forEach((item) => {
-          if (!item.image) item.image = item.og;
+          item.results = item.results || [];
+          /* Prefer results-folder outputs, then README image, then GitHub social preview */
+          item.image = item.results[0] || item.readmeImage || item.og;
         });
 
         projectState.all = items;
@@ -3200,6 +3539,53 @@
       }
     }
 
+    /* Project card interactions: thumbnails, output viewer, media click */
+    projectsGrid.addEventListener('click', (event) => {
+      const card = event.target.closest('.bento-card');
+      if (!card) return;
+
+      const item = projectState.all.find((p) => p.name === card.dataset.repo);
+      if (!item) return;
+
+      const thumb = event.target.closest('.result-thumb');
+      if (thumb) {
+        event.stopPropagation();
+        const mainImg = $('.project-main-img', card);
+        if (mainImg) {
+          const wrap = mainImg.closest('.media-wrap');
+          if (wrap) wrap.classList.remove('img-error');
+          mainImg.style.opacity = '1';
+          mainImg.src = thumb.dataset.thumb;
+        }
+        $$('.result-thumb', card).forEach((t) => t.classList.toggle('active', t === thumb));
+        return;
+      }
+
+      const openBtn = event.target.closest('[data-open-results]');
+      if (openBtn) {
+        event.stopPropagation();
+        openLightbox(item, 0);
+        return;
+      }
+
+      const media = event.target.closest('.project-media');
+      if (media) {
+        if (item.results && item.results.length) {
+          openLightbox(item, 0);
+        } else {
+          window.open(item.url, '_blank', 'noopener');
+        }
+      }
+    });
+
+    projectsGrid.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const media = event.target.closest('.project-media');
+      if (!media) return;
+      event.preventDefault();
+      media.click();
+    });
+
     /* Spotlight effect on project cards */
     document.addEventListener('pointermove', (event) => {
       const card = event.target.closest('.bento-card');
@@ -3209,6 +3595,82 @@
       card.style.setProperty('--my', (event.clientY - rect.top) + 'px');
     }, { passive: true });
 
+    /* ============================================================
+       LIGHTBOX — VIEW PROJECT OUTPUTS
+    ============================================================ */
+    const lightbox = $('#lightbox');
+    const lightboxImg = $('#lightboxImg');
+    const lightboxTitle = $('#lightboxTitle');
+    const lightboxCounter = $('#lightboxCounter');
+    const lightboxThumbs = $('#lightboxThumbs');
+    const lightboxPrev = $('#lightboxPrev');
+    const lightboxNext = $('#lightboxNext');
+
+    const lbState = { images: [], index: 0, title: '' };
+
+    lightboxImg.addEventListener('load', () => { lightboxImg.style.opacity = '1'; });
+    lightboxImg.addEventListener('error', () => { lightboxImg.style.opacity = '.25'; });
+
+    function openLightbox(item, index = 0) {
+      const imgs = (item.results && item.results.length)
+        ? item.results
+        : [item.image || item.og];
+
+      lbState.images = imgs;
+      lbState.index = Math.max(0, Math.min(index, imgs.length - 1));
+      lbState.title = item.title;
+
+      lightboxTitle.textContent = item.title;
+      renderLightbox();
+      lightbox.hidden = false;
+      document.body.classList.add('lightbox-open');
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.classList.remove('lightbox-open');
+    }
+
+    function renderLightbox() {
+      const { images, index } = lbState;
+      lightboxImg.src = images[index];
+      lightboxImg.alt = lbState.title + ' — output ' + (index + 1);
+      lightboxCounter.textContent = 'Output ' + (index + 1) + ' / ' + images.length;
+
+      lightboxThumbs.innerHTML = images.map((src, i) =>
+        '<button class="result-thumb' + (i === index ? ' active' : '') + '" type="button" data-lb-index="' + i + '" aria-label="View output ' + (i + 1) + '">' +
+          '<img src="' + esc(src) + '" alt="Output ' + (i + 1) + '" loading="lazy" referrerpolicy="no-referrer">' +
+        '</button>'
+      ).join('');
+
+      const hideNav = images.length < 2;
+      lightboxPrev.style.display = hideNav ? 'none' : '';
+      lightboxNext.style.display = hideNav ? 'none' : '';
+    }
+
+    $('#lightboxClose').addEventListener('click', closeLightbox);
+    const lightboxBackdrop = lightbox.querySelector('.lightbox-backdrop');
+    if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+
+    lightboxPrev.addEventListener('click', () => {
+      if (lbState.images.length < 2) return;
+      lbState.index = (lbState.index - 1 + lbState.images.length) % lbState.images.length;
+      renderLightbox();
+    });
+
+    lightboxNext.addEventListener('click', () => {
+      if (lbState.images.length < 2) return;
+      lbState.index = (lbState.index + 1) % lbState.images.length;
+      renderLightbox();
+    });
+
+    lightboxThumbs.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-lb-index]');
+      if (!btn) return;
+      lbState.index = parseInt(btn.dataset.lbIndex, 10) || 0;
+      renderLightbox();
+    });
+
     loadProjects();
 
     /* ============================================================
@@ -3216,6 +3678,7 @@
     ============================================================ */
     const CHAT_LINKS = {
       email: 'mailto:' + EMAIL,
+      whatsapp: WHATSAPP_URL,
       linkedin: LINKEDIN_URL,
       github: GITHUB_URL,
       resume: RESUME_FILE
@@ -3272,12 +3735,14 @@
       'Projects: AQI forecasting capstone (XGBoost R²=0.9436, RMSE=0.3109, MAPE=14.89%, 44 engineered features, p<0.001), electricity demand forecasting, generative modelling, semantic segmentation, and UK Ltd company websites (ANDD, FKVAR, PKBA, SAJL).\n' +
       'Work authorisation: eligible for UK Graduate Route Visa (2 years unrestricted work rights upon completion).\n' +
       'Services: data analysis, machine learning, forecasting and website design for UK businesses.\n' +
-      'Contact: email anandhidiya@gmail.com; LinkedIn ' + LINKEDIN_URL + '; GitHub ' + GITHUB_URL + '.\n' +
-      'If asked something unknown, suggest contacting Dhanu by email or LinkedIn. Never invent experience, metrics, prices or contact details.';
+      'Contact: WhatsApp ' + WHATSAPP_DISPLAY + ' (' + WHATSAPP_URL + '); email ' + EMAIL + '; LinkedIn ' + LINKEDIN_URL + '; GitHub ' + GITHUB_URL + '.\n' +
+      'If the user asks to get in touch, requests contact details, a phone number, WhatsApp, email or LinkedIn, ALWAYS give the WhatsApp number ' + WHATSAPP_DISPLAY + ' together with email and LinkedIn. ' +
+      'If asked something unknown, suggest contacting Dhanu on WhatsApp or by email. Never invent experience, metrics, prices or contact details.';
 
     const QUICK_CHIPS = [
       { label: '👋 About Dhanu', intent: 'about' },
       { label: '📩 Contact with Dhanu', intent: 'contact' },
+      { label: '📱 WhatsApp Dhanu', intent: 'whatsapp' },
       { label: '🌐 Need website design', intent: 'website' },
       { label: '📊 Data related queries', intent: 'data' },
       { label: '🚀 View projects', intent: 'projects' },
@@ -3298,33 +3763,40 @@
         text: "I'm **Dhanunjaya Rao Thandra (Dhanu)** — an MSc Data Science postgraduate at the University of Hertfordshire, UK.\nI build machine-learning and forecasting solutions with Python, SQL and XGBoost, and I've also delivered UK Ltd company websites.\nEligible for the UK Graduate Route Visa and ready to contribute from day one.",
         actions: [
           { label: '🚀 View projects', href: '#projects' },
-          { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
+          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       contact: () => ({
-        text: "Here's how to reach Dhanu:\n📧 Email: **anandhidiya@gmail.com**\n💼 LinkedIn: **/in/dhanunjayarao-thandra-200864248**\n🐙 GitHub: **Dhanunjaya36**\nUsually replies within 24 hours — happy to discuss data roles, website design or collaborations.",
+        text: "Here's how to reach Dhanu:\n📱 WhatsApp: **" + WHATSAPP_DISPLAY + "**\n📧 Email: **" + EMAIL + "**\n💼 LinkedIn: **/in/dhanunjayarao-thandra-200864248**\n🐙 GitHub: **Dhanunjaya36**\nThe fastest reply is on WhatsApp — tap below to open a ready-to-send message.",
         actions: [
+          { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
           { label: '📧 Email Dhanu', href: CHAT_LINKS.email },
-          { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true },
-          { label: '🐙 GitHub', href: CHAT_LINKS.github, external: true }
+          { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
+        ]
+      }),
+      whatsapp: () => ({
+        text: "You can message Dhanu directly on WhatsApp: **" + WHATSAPP_DISPLAY + "**.\nTap the button below to open WhatsApp with a ready-to-send message — ideal for job offers, website quotes or data queries.",
+        actions: [
+          { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: '📧 Email instead', href: CHAT_LINKS.email }
         ]
       }),
       website: () => ({
-        text: "Need a website? Dhanu designs and builds modern, responsive websites for UK businesses.\nHe has delivered multiple **UK Ltd company websites** — including ANDD Ltd, FKVAR Ltd, PKBA Ltd and SAJL Ltd — with clean front-end code deployed via GitHub.\nShare your idea and he'll get back with a plan and quote.",
+        text: "Need a website? Dhanu designs and builds modern, responsive websites for UK businesses.\nHe has delivered multiple **UK Ltd company websites** — including ANDD Ltd, FKVAR Ltd, PKBA Ltd and SAJL Ltd — with clean front-end code deployed via GitHub.\nShare your idea on WhatsApp and he'll get back with a plan and quote.",
         actions: [
           { label: '🌐 See UK websites', href: '#projects', filter: 'web' },
-          { label: '📧 Get a quote', href: CHAT_LINKS.email }
+          { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       data: () => ({
         text: "Data-related queries? Dhanu covers the full pipeline:\n• Data cleaning & SQL analysis (PostgreSQL, MySQL)\n• Feature engineering & time-series forecasting\n• ML models with Scikit-learn & XGBoost\n• Evaluation, statistical testing & dashboards\nHighlights: AQI forecasting (R² 0.9436) and electricity-demand forecasting.",
         actions: [
           { label: '📊 See data projects', href: '#projects', filter: 'data' },
-          { label: '📧 Send a data query', href: CHAT_LINKS.email }
+          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       projects: () => ({
-        text: "Dhanu's GitHub has **8+ projects** — including an MSc AQI forecasting capstone (XGBoost R² 0.9436), electricity-demand forecasting, generative modelling, semantic segmentation, and UK Ltd company websites.\nScroll to the Projects section for live cards pulled from GitHub.",
+        text: "Dhanu's GitHub has **8+ projects** — including an MSc AQI forecasting capstone (XGBoost R² 0.9436), electricity-demand forecasting, generative modelling, semantic segmentation, and UK Ltd company websites.\nScroll to the Projects section for live cards and result images pulled straight from each repo's results folder.",
         actions: [
           { label: '🚀 View all projects', href: '#projects' },
           { label: '🐙 GitHub profile', href: CHAT_LINKS.github, external: true }
@@ -3353,38 +3825,41 @@
       visa: () => ({
         text: "Dhanu is eligible for the **UK Graduate Route Visa** — 2 years of unrestricted work rights upon course completion. He is based in Hatfield, UK and ready to start immediately.",
         actions: [
-          { label: '📧 Contact Dhanu', href: CHAT_LINKS.email },
-          { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
+          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: '📧 Email Dhanu', href: CHAT_LINKS.email }
         ]
       }),
       resume: () => ({
-        text: "You can download Dhanu's CV here — it covers his MSc, NephroPlus experience, AQI capstone results and technical skills.",
+        text: "You can download Dhanu's CV here — it covers his MSc, NephroPlus experience, AQI capstone results and technical skills.\nIf you'd like to discuss a role, WhatsApp **" + WHATSAPP_DISPLAY + "** is the quickest way to reach him.",
         actions: [
           { label: '📄 Download CV', href: CHAT_LINKS.resume, download: true },
-          { label: '📧 Email Dhanu', href: CHAT_LINKS.email }
+          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       greet: () => ({
         text: "Hi 👋 I'm **Dhanu AI**, Dhanu's portfolio assistant. Ask me about his skills, projects, experience, website design or how to contact him.",
         actions: [
           { label: '👋 About Dhanu', href: '#about' },
-          { label: '📩 Contact', href: CHAT_LINKS.email }
+          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       thanks: () => ({
-        text: "You're welcome! 😊 Anything else you'd like to know about Dhanu, his projects or website design?",
-        actions: []
+        text: "You're welcome! 😊 Anything else you'd like to know about Dhanu, his projects or website design? You can also WhatsApp him on **" + WHATSAPP_DISPLAY + "**.",
+        actions: [
+          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+        ]
       }),
       bye: () => ({
-        text: "Thanks for stopping by! Feel free to email **anandhidiya@gmail.com** or connect on LinkedIn anytime. 👋",
+        text: "Thanks for stopping by! Feel free to WhatsApp **" + WHATSAPP_DISPLAY + "**, email **" + EMAIL + "** or connect on LinkedIn anytime. 👋",
         actions: [
+          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
           { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
         ]
       }),
       fallback: () => ({
-        text: "I can help with:\n• **About Dhanu** — background & visa\n• **Contact with Dhanu** — email & LinkedIn\n• **Website design** — UK Ltd sites & quotes\n• **Data queries** — ML, forecasting, SQL\n• **Projects, skills & experience**\nWhich would you like?",
+        text: "I can help with:\n• **About Dhanu** — background & visa\n• **Contact with Dhanu** — WhatsApp " + WHATSAPP_DISPLAY + ", email & LinkedIn\n• **Website design** — UK Ltd sites & quotes\n• **Data queries** — ML, forecasting, SQL\n• **Projects, skills & experience**\nWhich would you like?",
         actions: [
-          { label: '📩 Contact with Dhanu', href: CHAT_LINKS.email },
+          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
           { label: '🌐 Website design', href: '#projects', filter: 'web' }
         ]
       })
@@ -3393,10 +3868,11 @@
     function classifyIntent(text) {
       const t = String(text || '').toLowerCase();
 
+      if (/(whatsapp|whats app|wa\.me|phone|mobile|number|text me|call me)/.test(t)) return 'whatsapp';
       if (/(contact|email|e-mail|reach|hire|linkedin|connect|message|call)/.test(t)) return 'contact';
       if (/(website|web design|web develop|landing|site|webpage|web page|quote|price|cost)/.test(t)) return 'website';
       if (/(data|forecast|machine learning|ml|analytics|sql|python|xgboost|model|query|queries|dashboard)/.test(t)) return 'data';
-      if (/(project|portfolio|github|work samples|repos)/.test(t)) return 'projects';
+      if (/(project|portfolio|github|work samples|repos|output|result)/.test(t)) return 'projects';
       if (/(skill|technology|tech stack|tool|excel|sap|matlab|scikit)/.test(t)) return 'skills';
       if (/(experience|job|work history|nephro|employment|intern)/.test(t)) return 'experience';
       if (/(education|study|msc|university|hertford|degree|btech|college)/.test(t)) return 'education';
@@ -3455,7 +3931,7 @@
 
         actions.forEach((action) => {
           const link = document.createElement('a');
-          link.className = 'msg-action';
+          link.className = 'msg-action' + (action.wa ? ' wa' : '');
           link.href = action.href;
           link.textContent = action.label;
           if (action.external) {
@@ -3548,6 +4024,7 @@
             reply = {
               text: aiText,
               actions: [
+                { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
                 { label: '📧 Email Dhanu', href: CHAT_LINKS.email },
                 { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
               ]
@@ -3609,7 +4086,7 @@
           "Hi 👋 I'm **Dhanu AI** — Dhanu's portfolio assistant.\nAsk me about his skills, projects, experience, or how to contact him. You can also tap a quick option below.",
           [
             { label: '👋 About Dhanu', href: '#about' },
-            { label: '📩 Contact', href: CHAT_LINKS.email }
+            { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }
           ]
         );
       }
@@ -3686,8 +4163,21 @@
       toast('Live AI settings cleared');
     });
 
-    /* Escape closes settings, then chat */
+    /* Keyboard: lightbox first, then settings, then chat */
     document.addEventListener('keydown', (event) => {
+      if (!lightbox.hidden) {
+        if (event.key === 'Escape') {
+          closeLightbox();
+        } else if (event.key === 'ArrowLeft' && lbState.images.length > 1) {
+          lbState.index = (lbState.index - 1 + lbState.images.length) % lbState.images.length;
+          renderLightbox();
+        } else if (event.key === 'ArrowRight' && lbState.images.length > 1) {
+          lbState.index = (lbState.index + 1) % lbState.images.length;
+          renderLightbox();
+        }
+        return;
+      }
+
       if (event.key !== 'Escape') return;
       if (!chatSettings.hidden) {
         chatSettings.hidden = true;
