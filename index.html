@@ -92,6 +92,19 @@
   ::selection { background: rgba(34,211,238,.3); color: #fff; }
 
   /* ============================================================
+     WHATSAPP SVG ICON
+  ============================================================ */
+  .wa-icon {
+    width: 1.05em;
+    height: 1.05em;
+    flex: none;
+    fill: currentColor;
+    vertical-align: -0.16em;
+  }
+
+  .btn .wa-icon { width: 1.12em; height: 1.12em; }
+
+  /* ============================================================
      UTILITIES
   ============================================================ */
   .container {
@@ -414,6 +427,12 @@
     gap: 1rem 1.25rem;
     color: var(--muted);
     font-size: .8rem;
+  }
+
+  .hero-mini span {
+    display: inline-flex;
+    align-items: center;
+    gap: .38rem;
   }
 
   .hero-mini strong { color: var(--text); }
@@ -1395,6 +1414,12 @@
     font-size: .8rem;
   }
 
+  .contact-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+  }
+
   .contact-meta a { color: var(--accent); font-weight: 700; text-decoration: none; }
   .contact-meta a:hover { text-decoration: underline; }
 
@@ -1470,6 +1495,33 @@
   }
 
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ============================================================
+     FLOATING WHATSAPP BUTTON
+  ============================================================ */
+  .wa-fab {
+    position: fixed;
+    right: 86px;
+    bottom: 22px;
+    z-index: 235;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(37,211,102,.55);
+    background: linear-gradient(135deg, #34d399, #25d366);
+    color: #04240f;
+    box-shadow: 0 14px 34px rgba(37,211,102,.32);
+    transition: transform .25s, box-shadow .25s;
+  }
+
+  .wa-fab:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 18px 40px rgba(37,211,102,.45);
+  }
+
+  .wa-fab .wa-icon { width: 24px; height: 24px; }
 
   /* ============================================================
      AI CHAT
@@ -1749,6 +1801,9 @@
   .chat-chips::-webkit-scrollbar { display: none; }
 
   .chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
     flex: none;
     padding: .38rem .68rem;
     border-radius: 999px;
@@ -1767,6 +1822,18 @@
     color: #fff;
     border-color: rgba(34,211,238,.5);
     background: rgba(34,211,238,.1);
+  }
+
+  .chip-btn.chip-wa {
+    border-color: rgba(37,211,102,.45);
+    background: rgba(37,211,102,.09);
+    color: #a7f3d0;
+  }
+
+  .chip-btn.chip-wa:hover {
+    border-color: rgba(37,211,102,.75);
+    background: rgba(37,211,102,.18);
+    color: #fff;
   }
 
   .chat-form {
@@ -2003,6 +2070,13 @@
       padding: .8rem .95rem;
     }
 
+    .wa-fab {
+      right: 76px;
+      bottom: 14px;
+      width: 46px;
+      height: 46px;
+    }
+
     #backTop { left: 14px; bottom: 14px; }
 
     .lightbox { padding: .6rem; }
@@ -2044,6 +2118,13 @@
 </head>
 
 <body>
+  <!-- ================= WHATSAPP SVG SYMBOL ================= -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </symbol>
+  </svg>
+
   <div id="scrollProgress"></div>
   <canvas id="particleCanvas" aria-hidden="true"></canvas>
 
@@ -2099,7 +2180,10 @@
 
           <div class="hero-mini">
             <span>📍 <strong>Hatfield, UK</strong></span>
-            <span>📱 <strong>+44 7553 399929</strong></span>
+            <span>
+              <svg class="wa-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+              <strong>+44 7553 399929</strong>
+            </span>
             <span>🐙 <strong>github.com/Dhanunjaya36</strong></span>
             <span>💼 <strong>LinkedIn</strong></span>
           </div>
@@ -2482,7 +2566,10 @@
 
             <div class="contact-actions">
               <a class="btn btn-primary" href="mailto:anandhidiya@gmail.com">📧 Email Dhanu</a>
-              <a class="btn btn-whatsapp" href="https://wa.me/447553399929?text=Hi%20Dhanu%2C%20I%20found%20your%20portfolio%20website%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">📱 WhatsApp +44 7553 399929</a>
+              <a class="btn btn-whatsapp" href="https://wa.me/447553399929?text=Hi%20Dhanu%2C%20I%20found%20your%20portfolio%20website%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">
+                <svg class="wa-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                WhatsApp +44 7553 399929
+              </a>
               <a class="btn btn-outline" href="https://www.linkedin.com/in/dhanunjayarao-thandra-200864248" target="_blank" rel="noopener">💼 LinkedIn</a>
               <a class="btn btn-outline" href="https://github.com/Dhanunjaya36" target="_blank" rel="noopener">🐙 GitHub</a>
               <button class="btn btn-glow" id="contactChatBtn" type="button">💬 Chat with Dhanu AI</button>
@@ -2491,7 +2578,10 @@
             <div class="contact-meta">
               <span>📍 Hatfield, UK</span>
               <span>🛂 UK Graduate Route Visa ready</span>
-              <span>📱 <a href="https://wa.me/447553399929" target="_blank" rel="noopener">+44 7553 399929</a></span>
+              <span>
+                <svg class="wa-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                <a href="https://wa.me/447553399929" target="_blank" rel="noopener">+44 7553 399929</a>
+              </span>
               <span>📄 <a href="Dhanunjaya.pdf" download>Download CV</a></span>
             </div>
           </div>
@@ -2530,6 +2620,18 @@
   <!-- ================= BACK TO TOP / TOAST ================= -->
   <button id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+  <a
+    class="wa-fab"
+    href="https://wa.me/447553399929?text=Hi%20Dhanu%2C%20I%20found%20your%20portfolio%20website%20and%20would%20like%20to%20connect."
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat with Dhanu on WhatsApp (+44 7553 399929)"
+    title="WhatsApp Dhanu — +44 7553 399929"
+  >
+    <svg class="wa-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+  </a>
 
   <!-- ================= AI CHAT ================= -->
   <button class="chat-fab" id="chatFab" type="button" aria-label="Chat with Dhanu AI">
@@ -2637,6 +2739,9 @@
     const WHATSAPP_NUMBER = '447553399929';
     const WHATSAPP_URL = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' +
       encodeURIComponent("Hi Dhanu, I found your portfolio website and would like to connect.");
+
+    /* WhatsApp SVG markup for dynamically created buttons */
+    const WA_SVG = '<svg class="wa-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>';
 
     $('#year').textContent = String(new Date().getFullYear());
 
@@ -3742,7 +3847,7 @@
     const QUICK_CHIPS = [
       { label: '👋 About Dhanu', intent: 'about' },
       { label: '📩 Contact with Dhanu', intent: 'contact' },
-      { label: '📱 WhatsApp Dhanu', intent: 'whatsapp' },
+      { label: 'WhatsApp Dhanu', intent: 'whatsapp', wa: true },
       { label: '🌐 Need website design', intent: 'website' },
       { label: '📊 Data related queries', intent: 'data' },
       { label: '🚀 View projects', intent: 'projects' },
@@ -3752,8 +3857,14 @@
     QUICK_CHIPS.forEach((chip) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'chip-btn';
-      btn.textContent = chip.label;
+      btn.className = 'chip-btn' + (chip.wa ? ' chip-wa' : '');
+
+      if (chip.wa) {
+        btn.innerHTML = WA_SVG + '<span>' + esc(chip.label) + '</span>';
+      } else {
+        btn.textContent = chip.label;
+      }
+
       btn.addEventListener('click', () => handleSend(chip.label, chip.intent));
       chatChips.appendChild(btn);
     });
@@ -3763,13 +3874,13 @@
         text: "I'm **Dhanunjaya Rao Thandra (Dhanu)** — an MSc Data Science postgraduate at the University of Hertfordshire, UK.\nI build machine-learning and forecasting solutions with Python, SQL and XGBoost, and I've also delivered UK Ltd company websites.\nEligible for the UK Graduate Route Visa and ready to contribute from day one.",
         actions: [
           { label: '🚀 View projects', href: '#projects' },
-          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       contact: () => ({
-        text: "Here's how to reach Dhanu:\n📱 WhatsApp: **" + WHATSAPP_DISPLAY + "**\n📧 Email: **" + EMAIL + "**\n💼 LinkedIn: **/in/dhanunjayarao-thandra-200864248**\n🐙 GitHub: **Dhanunjaya36**\nThe fastest reply is on WhatsApp — tap below to open a ready-to-send message.",
+        text: "Here's how to reach Dhanu:\nWhatsApp: **" + WHATSAPP_DISPLAY + "**\n📧 Email: **" + EMAIL + "**\n💼 LinkedIn: **/in/dhanunjayarao-thandra-200864248**\n🐙 GitHub: **Dhanunjaya36**\nThe fastest reply is on WhatsApp — tap below to open a ready-to-send message.",
         actions: [
-          { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
           { label: '📧 Email Dhanu', href: CHAT_LINKS.email },
           { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
         ]
@@ -3777,7 +3888,7 @@
       whatsapp: () => ({
         text: "You can message Dhanu directly on WhatsApp: **" + WHATSAPP_DISPLAY + "**.\nTap the button below to open WhatsApp with a ready-to-send message — ideal for job offers, website quotes or data queries.",
         actions: [
-          { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
           { label: '📧 Email instead', href: CHAT_LINKS.email }
         ]
       }),
@@ -3785,14 +3896,14 @@
         text: "Need a website? Dhanu designs and builds modern, responsive websites for UK businesses.\nHe has delivered multiple **UK Ltd company websites** — including ANDD Ltd, FKVAR Ltd, PKBA Ltd and SAJL Ltd — with clean front-end code deployed via GitHub.\nShare your idea on WhatsApp and he'll get back with a plan and quote.",
         actions: [
           { label: '🌐 See UK websites', href: '#projects', filter: 'web' },
-          { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }
+          { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       data: () => ({
         text: "Data-related queries? Dhanu covers the full pipeline:\n• Data cleaning & SQL analysis (PostgreSQL, MySQL)\n• Feature engineering & time-series forecasting\n• ML models with Scikit-learn & XGBoost\n• Evaluation, statistical testing & dashboards\nHighlights: AQI forecasting (R² 0.9436) and electricity-demand forecasting.",
         actions: [
           { label: '📊 See data projects', href: '#projects', filter: 'data' },
-          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       projects: () => ({
@@ -3825,7 +3936,7 @@
       visa: () => ({
         text: "Dhanu is eligible for the **UK Graduate Route Visa** — 2 years of unrestricted work rights upon course completion. He is based in Hatfield, UK and ready to start immediately.",
         actions: [
-          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
           { label: '📧 Email Dhanu', href: CHAT_LINKS.email }
         ]
       }),
@@ -3833,33 +3944,33 @@
         text: "You can download Dhanu's CV here — it covers his MSc, NephroPlus experience, AQI capstone results and technical skills.\nIf you'd like to discuss a role, WhatsApp **" + WHATSAPP_DISPLAY + "** is the quickest way to reach him.",
         actions: [
           { label: '📄 Download CV', href: CHAT_LINKS.resume, download: true },
-          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       greet: () => ({
         text: "Hi 👋 I'm **Dhanu AI**, Dhanu's portfolio assistant. Ask me about his skills, projects, experience, website design or how to contact him.",
         actions: [
           { label: '👋 About Dhanu', href: '#about' },
-          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       thanks: () => ({
         text: "You're welcome! 😊 Anything else you'd like to know about Dhanu, his projects or website design? You can also WhatsApp him on **" + WHATSAPP_DISPLAY + "**.",
         actions: [
-          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true }
         ]
       }),
       bye: () => ({
         text: "Thanks for stopping by! Feel free to WhatsApp **" + WHATSAPP_DISPLAY + "**, email **" + EMAIL + "** or connect on LinkedIn anytime. 👋",
         actions: [
-          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
           { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
         ]
       }),
       fallback: () => ({
         text: "I can help with:\n• **About Dhanu** — background & visa\n• **Contact with Dhanu** — WhatsApp " + WHATSAPP_DISPLAY + ", email & LinkedIn\n• **Website design** — UK Ltd sites & quotes\n• **Data queries** — ML, forecasting, SQL\n• **Projects, skills & experience**\nWhich would you like?",
         actions: [
-          { label: '📱 WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
+          { label: 'WhatsApp Dhanu', href: CHAT_LINKS.whatsapp, external: true, wa: true },
           { label: '🌐 Website design', href: '#projects', filter: 'web' }
         ]
       })
@@ -3933,7 +4044,13 @@
           const link = document.createElement('a');
           link.className = 'msg-action' + (action.wa ? ' wa' : '');
           link.href = action.href;
-          link.textContent = action.label;
+
+          if (action.wa) {
+            link.innerHTML = WA_SVG + '<span>' + esc(action.label) + '</span>';
+          } else {
+            link.textContent = action.label;
+          }
+
           if (action.external) {
             link.target = '_blank';
             link.rel = 'noopener';
@@ -4024,7 +4141,7 @@
             reply = {
               text: aiText,
               actions: [
-                { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
+                { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true },
                 { label: '📧 Email Dhanu', href: CHAT_LINKS.email },
                 { label: '💼 LinkedIn', href: CHAT_LINKS.linkedin, external: true }
               ]
@@ -4086,7 +4203,7 @@
           "Hi 👋 I'm **Dhanu AI** — Dhanu's portfolio assistant.\nAsk me about his skills, projects, experience, or how to contact him. You can also tap a quick option below.",
           [
             { label: '👋 About Dhanu', href: '#about' },
-            { label: '📱 WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }
+            { label: 'WhatsApp ' + WHATSAPP_DISPLAY, href: CHAT_LINKS.whatsapp, external: true, wa: true }
           ]
         );
       }
